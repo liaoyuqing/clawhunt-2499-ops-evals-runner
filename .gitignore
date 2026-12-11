@@ -1,0 +1,23 @@
+# Python bytecode and local tool caches
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local environment / credentials (never commit a real .env)
+.env
+
+# Evaluation outputs: the curated acceptance runs under evals/runs/ are committed
+# on purpose (selfcheck-demo, ac3-demo and the four *-20261210T161312Z-s42 runs;
+# see README section 1.3). Any other local/scratch run is ignored so raw outputs
+# from ad-hoc comparisons cannot be committed by accident.
+evals/runs/*-local*/
+evals/runs/local-*/
+evals/runs/tmp-*/
+evals/runs/*-scratch*/
+evals/runs/.tmp/
+evals/runs/*.tmp
+
+# Local scratch dirs used by verification scripts
+tools_tmp*/

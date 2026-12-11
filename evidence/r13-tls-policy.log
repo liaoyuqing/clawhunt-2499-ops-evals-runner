@@ -1,0 +1,19 @@
+﻿EXIT=0
+  [PASS] 源码没有跳过校验的标记（CERT_NONE / verify=False / check_hostname=False） :: hits=0
+  [PASS] 默认 context verify_mode=CERT_REQUIRED :: value=2
+  [PASS] 默认 context check_hostname=True
+  [PASS] UrllibTransport 没有 verify 属性
+  [PASS] HttpGateway 没有 verify 属性
+  [PASS] 默认不加载额外 CA bundle
+  [PASS] 提供 ca_bundle 参数（自签证书显式传 PEM）
+  [PASS] 提供 trust_env_proxy 参数（可关闭环境代理）
+  [PASS] trust_env_proxy=False 时使用 ProxyHandler({})
+  [PASS] 存在 PinnedHTTPSConnection（握手后校验指纹）
+  [PASS] 指纹取自负证书 DER（getpeercert binary_form）
+  [PASS] 存在 PinnedHTTPSHandler（把钉扎接进 urllib）
+  [PASS] 提供 pin_sha256 参数（证书指纹钉扎）
+  [PASS] pin 存在时 opener 装入 PinnedHTTPSHandler
+  [PASS] pin 以规范化元组保存
+  [PASS] 指纹不匹配 → GatewayError(kind=tls) :: kind=tls
+  [PASS] ca_bundle 文件不存在 → GatewayError(kind=config)
+RESULT: PASS file=ops/evals/gateway.py cert_none=0 unverified_context=0 verify_false=0 check_hostname_false=0 verify_attr=absent default_verify=required proxy_switch=present ca_bundle=present pin_sha256=present pin_enforced=tls ca_bundle_missing=rejected

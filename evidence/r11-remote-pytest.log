@@ -1,0 +1,7 @@
+# r11 remote anonymous verification
+# artifact: codeload tar.gz of commit 291e626b8b8c97f76c0785aef0dd7ecb91a3c26e (anonymous; no credentials attached)
+# command: python -m pytest -o addopts= -q  (PYTEST_DISABLE_PLUGIN_AUTOLOAD=1)
+........................................................................ [ 50%]
+.......................................................................  [100%]
+143 passed in 2.75s
+EXIT: 0

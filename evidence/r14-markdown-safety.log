@@ -1,0 +1,8 @@
+﻿FILE evals\runs\ac3-demo\report.md blocks=10 balanced=10 injections=0
+FILE evals\runs\channel_copy-v2-vs-v1-20261210T161312Z-s42\report.md blocks=10 balanced=10 injections=0
+FILE evals\runs\event_plan-v1-vs-v1-20261210T161312Z-s42\report.md blocks=10 balanced=10 injections=0
+FILE evals\runs\event_plan-v2-vs-v1-20261210T161312Z-s42\report.md blocks=10 balanced=10 injections=0
+FILE evals\runs\meeting_summary-v2-vs-v1-20261210T161312Z-s42\report.md blocks=10 balanced=10 injections=0
+FILE evals\runs\selfcheck-demo\report.md blocks=10 balanced=10 injections=0
+RESULT: PASS files=6 injections=0 fences=60 balanced=60
+EXIT=0

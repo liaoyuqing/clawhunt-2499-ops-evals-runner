@@ -1,0 +1,731 @@
+{
+  "function": "event_plan",
+  "dataset_version": "1.0",
+  "dimensions": [
+    "relevance",
+    "completeness",
+    "actionability"
+  ],
+  "samples": [
+    {
+      "id": "ep-001",
+      "input": {
+        "brief": "双十一新客拉新：主推冬季护肤套装，希望把新客首单占比拉到三成",
+        "audience": "25-35 岁城市女性",
+        "budget": "8 万元",
+        "duration": "7 天",
+        "goal_hint": "新客拉新",
+        "constraints": [
+          "预算不可超支",
+          "复用现有素材库",
+          "线下与线上同步"
+        ]
+      },
+      "expected_points": [
+        "明确活动目标并给出量化指标",
+        "覆盖 拉新 与 限时 两个抓手",
+        "给出可直接执行的分阶段动作"
+      ],
+      "checks": {
+        "required_keys": [
+          "title",
+          "goal",
+          "audience",
+          "agenda",
+          "channels",
+          "kpis"
+        ],
+        "keywords": [
+          "拉新",
+          "限时",
+          "社群"
+        ],
+        "forbidden": []
+      }
+    },
+    {
+      "id": "ep-002",
+      "input": {
+        "brief": "618 老客复购：家电清洁套餐二次购买激励",
+        "audience": "30-45 岁有家庭用户",
+        "budget": "12 万元",
+        "duration": "10 天",
+        "goal_hint": "老客复购",
+        "constraints": [
+          "预算不可超支",
+          "复用现有素材库",
+          "线下与线上同步"
+        ]
+      },
+      "expected_points": [
+        "明确活动目标并给出量化指标",
+        "覆盖 复购 与 权益 两个抓手",
+        "给出可直接执行的分阶段动作"
+      ],
+      "checks": {
+        "required_keys": [
+          "title",
+          "goal",
+          "audience",
+          "agenda",
+          "channels",
+          "kpis"
+        ],
+        "keywords": [
+          "复购",
+          "权益",
+          "私域"
+        ],
+        "forbidden": []
+      }
+    },
+    {
+      "id": "ep-003",
+      "input": {
+        "brief": "新品发布直播：轻食代餐新品首发",
+        "audience": "18-30 岁健身人群",
+        "budget": "5 万元",
+        "duration": "3 天",
+        "goal_hint": "新品曝光",
+        "constraints": [
+          "预算不可超支",
+          "复用现有素材库",
+          "线下与线上同步"
+        ]
+      },
+      "expected_points": [
+        "明确活动目标并给出量化指标",
+        "覆盖 直播 与 新品 两个抓手",
+        "给出可直接执行的分阶段动作"
+      ],
+      "checks": {
+        "required_keys": [
+          "title",
+          "goal",
+          "audience",
+          "agenda",
+          "channels",
+          "kpis"
+        ],
+        "keywords": [
+          "直播",
+          "新品",
+          "转化"
+        ],
+        "forbidden": []
+      }
+    },
+    {
+      "id": "ep-004",
+      "input": {
+        "brief": "门店周年庆：社区烘焙店五周年，拉动到店",
+        "audience": "周边 3 公里家庭",
+        "budget": "3 万元",
+        "duration": "5 天",
+        "goal_hint": "到店客流",
+        "constraints": [
+          "预算不可超支",
+          "复用现有素材库",
+          "线下与线上同步"
+        ]
+      },
+      "expected_points": [
+        "明确活动目标并给出量化指标",
+        "覆盖 到店 与 折扣 两个抓手",
+        "给出可直接执行的分阶段动作"
+      ],
+      "checks": {
+        "required_keys": [
+          "title",
+          "goal",
+          "audience",
+          "agenda",
+          "channels",
+          "kpis"
+        ],
+        "keywords": [
+          "到店",
+          "折扣",
+          "试吃"
+        ],
+        "forbidden": []
+      }
+    },
+    {
+      "id": "ep-005",
+      "input": {
+        "brief": "会员日：连锁咖啡每月会员日活跃提升",
+        "audience": "存量会员",
+        "budget": "6 万元",
+        "duration": "1 天",
+        "goal_hint": "会员活跃",
+        "constraints": [
+          "预算不可超支",
+          "复用现有素材库",
+          "线下与线上同步"
+        ]
+      },
+      "expected_points": [
+        "明确活动目标并给出量化指标",
+        "覆盖 会员 与 券包 两个抓手",
+        "给出可直接执行的分阶段动作"
+      ],
+      "checks": {
+        "required_keys": [
+          "title",
+          "goal",
+          "audience",
+          "agenda",
+          "channels",
+          "kpis"
+        ],
+        "keywords": [
+          "会员",
+          "券包",
+          "复购"
+        ],
+        "forbidden": []
+      }
+    },
+    {
+      "id": "ep-006",
+      "input": {
+        "brief": "社区团购开团：生鲜次日自提",
+        "audience": "小区家庭",
+        "budget": "2 万元",
+        "duration": "4 天",
+        "goal_hint": "开团数",
+        "constraints": [
+          "预算不可超支",
+          "复用现有素材库",
+          "线下与线上同步"
+        ]
+      },
+      "expected_points": [
+        "明确活动目标并给出量化指标",
+        "覆盖 开团 与 自提 两个抓手",
+        "给出可直接执行的分阶段动作"
+      ],
+      "checks": {
+        "required_keys": [
+          "title",
+          "goal",
+          "audience",
+          "agenda",
+          "channels",
+          "kpis"
+        ],
+        "keywords": [
+          "开团",
+          "自提",
+          "拼团"
+        ],
+        "forbidden": []
+      }
+    },
+    {
+      "id": "ep-007",
+      "input": {
+        "brief": "开学季：文具礼盒套装促销",
+        "audience": "学生家长",
+        "budget": "4 万元",
+        "duration": "14 天",
+        "goal_hint": "新客拉新",
+        "constraints": [
+          "预算不可超支",
+          "复用现有素材库",
+          "线下与线上同步"
+        ]
+      },
+      "expected_points": [
+        "明确活动目标并给出量化指标",
+        "覆盖 开学 与 套装 两个抓手",
+        "给出可直接执行的分阶段动作"
+      ],
+      "checks": {
+        "required_keys": [
+          "title",
+          "goal",
+          "audience",
+          "agenda",
+          "channels",
+          "kpis"
+        ],
+        "keywords": [
+          "开学",
+          "套装",
+          "满减"
+        ],
+        "forbidden": []
+      }
+    },
+    {
+      "id": "ep-008",
+      "input": {
+        "brief": "暑期亲子：亲子乐园套票预售",
+        "audience": "3-10 岁亲子家庭",
+        "budget": "7 万元",
+        "duration": "30 天",
+        "goal_hint": "到店客流",
+        "constraints": [
+          "预算不可超支",
+          "复用现有素材库",
+          "线下与线上同步"
+        ]
+      },
+      "expected_points": [
+        "明确活动目标并给出量化指标",
+        "覆盖 亲子 与 套票 两个抓手",
+        "给出可直接执行的分阶段动作"
+      ],
+      "checks": {
+        "required_keys": [
+          "title",
+          "goal",
+          "audience",
+          "agenda",
+          "channels",
+          "kpis"
+        ],
+        "keywords": [
+          "亲子",
+          "套票",
+          "预约"
+        ],
+        "forbidden": []
+      }
+    },
+    {
+      "id": "ep-009",
+      "input": {
+        "brief": "年终答谢：高端白酒核心客户答谢会",
+        "audience": "核心客户",
+        "budget": "10 万元",
+        "duration": "2 天",
+        "goal_hint": "客户维护",
+        "constraints": [
+          "预算不可超支",
+          "复用现有素材库",
+          "线下与线上同步"
+        ]
+      },
+      "expected_points": [
+        "明确活动目标并给出量化指标",
+        "覆盖 答谢 与 定制 两个抓手",
+        "给出可直接执行的分阶段动作"
+      ],
+      "checks": {
+        "required_keys": [
+          "title",
+          "goal",
+          "audience",
+          "agenda",
+          "channels",
+          "kpis"
+        ],
+        "keywords": [
+          "答谢",
+          "定制",
+          "品鉴"
+        ],
+        "forbidden": []
+      }
+    },
+    {
+      "id": "ep-010",
+      "input": {
+        "brief": "品牌联名：潮玩 IP 联名限量发售",
+        "audience": "18-28 岁潮流人群",
+        "budget": "9 万元",
+        "duration": "7 天",
+        "goal_hint": "联名曝光",
+        "constraints": [
+          "预算不可超支",
+          "复用现有素材库",
+          "线下与线上同步"
+        ]
+      },
+      "expected_points": [
+        "明确活动目标并给出量化指标",
+        "覆盖 联名 与 限量 两个抓手",
+        "给出可直接执行的分阶段动作"
+      ],
+      "checks": {
+        "required_keys": [
+          "title",
+          "goal",
+          "audience",
+          "agenda",
+          "channels",
+          "kpis"
+        ],
+        "keywords": [
+          "联名",
+          "限量",
+          "抽签"
+        ],
+        "forbidden": []
+      }
+    },
+    {
+      "id": "ep-011",
+      "input": {
+        "brief": "线下快闪：香氛品牌商圈快闪店",
+        "audience": "商圈客流",
+        "budget": "6 万元",
+        "duration": "3 天",
+        "goal_hint": "品牌曝光",
+        "constraints": [
+          "预算不可超支",
+          "复用现有素材库",
+          "线下与线上同步"
+        ]
+      },
+      "expected_points": [
+        "明确活动目标并给出量化指标",
+        "覆盖 快闪 与 打卡 两个抓手",
+        "给出可直接执行的分阶段动作"
+      ],
+      "checks": {
+        "required_keys": [
+          "title",
+          "goal",
+          "audience",
+          "agenda",
+          "channels",
+          "kpis"
+        ],
+        "keywords": [
+          "快闪",
+          "打卡",
+          "试用"
+        ],
+        "forbidden": []
+      }
+    },
+    {
+      "id": "ep-012",
+      "input": {
+        "brief": "私域裂变：母婴社群邀请有礼",
+        "audience": "宝妈社群",
+        "budget": "1.5 万元",
+        "duration": "7 天",
+        "goal_hint": "裂变拉新",
+        "constraints": [
+          "预算不可超支",
+          "复用现有素材库",
+          "线下与线上同步"
+        ]
+      },
+      "expected_points": [
+        "明确活动目标并给出量化指标",
+        "覆盖 裂变 与 邀请 两个抓手",
+        "给出可直接执行的分阶段动作"
+      ],
+      "checks": {
+        "required_keys": [
+          "title",
+          "goal",
+          "audience",
+          "agenda",
+          "channels",
+          "kpis"
+        ],
+        "keywords": [
+          "裂变",
+          "邀请",
+          "奖励"
+        ],
+        "forbidden": []
+      }
+    },
+    {
+      "id": "ep-013",
+      "input": {
+        "brief": "老客召回：健身年卡 90 天未到店会员唤醒",
+        "audience": "90 天未到店会员",
+        "budget": "2.5 万元",
+        "duration": "10 天",
+        "goal_hint": "会员召回",
+        "constraints": [
+          "预算不可超支",
+          "复用现有素材库",
+          "线下与线上同步"
+        ]
+      },
+      "expected_points": [
+        "明确活动目标并给出量化指标",
+        "覆盖 召回 与 体验课 两个抓手",
+        "给出可直接执行的分阶段动作"
+      ],
+      "checks": {
+        "required_keys": [
+          "title",
+          "goal",
+          "audience",
+          "agenda",
+          "channels",
+          "kpis"
+        ],
+        "keywords": [
+          "召回",
+          "体验课",
+          "回访"
+        ],
+        "forbidden": []
+      }
+    },
+    {
+      "id": "ep-014",
+      "input": {
+        "brief": "企业客户沙龙：SaaS 产品行业案例分享",
+        "audience": "中大型企业 IT 负责人",
+        "budget": "5 万元",
+        "duration": "1 天",
+        "goal_hint": "销售线索",
+        "constraints": [
+          "预算不可超支",
+          "复用现有素材库",
+          "线下与线上同步"
+        ]
+      },
+      "expected_points": [
+        "明确活动目标并给出量化指标",
+        "覆盖 沙龙 与 案例 两个抓手",
+        "给出可直接执行的分阶段动作"
+      ],
+      "checks": {
+        "required_keys": [
+          "title",
+          "goal",
+          "audience",
+          "agenda",
+          "channels",
+          "kpis"
+        ],
+        "keywords": [
+          "沙龙",
+          "案例",
+          "线索"
+        ],
+        "forbidden": []
+      }
+    },
+    {
+      "id": "ep-015",
+      "input": {
+        "brief": "跨境电商黑五：3C 配件海外促销",
+        "audience": "海外华人与本地用户",
+        "budget": "15 万元",
+        "duration": "5 天",
+        "goal_hint": "销量增长",
+        "constraints": [
+          "预算不可超支",
+          "复用现有素材库",
+          "线下与线上同步"
+        ]
+      },
+      "expected_points": [
+        "明确活动目标并给出量化指标",
+        "覆盖 黑五 与 折扣 两个抓手",
+        "给出可直接执行的分阶段动作"
+      ],
+      "checks": {
+        "required_keys": [
+          "title",
+          "goal",
+          "audience",
+          "agenda",
+          "channels",
+          "kpis"
+        ],
+        "keywords": [
+          "黑五",
+          "折扣",
+          "物流"
+        ],
+        "forbidden": []
+      }
+    },
+    {
+      "id": "ep-016",
+      "input": {
+        "brief": "地方美食节：本地餐饮联合市集",
+        "audience": "城市游客与本地居民",
+        "budget": "20 万元",
+        "duration": "3 天",
+        "goal_hint": "客流增长",
+        "constraints": [
+          "预算不可超支",
+          "复用现有素材库",
+          "线下与线上同步"
+        ]
+      },
+      "expected_points": [
+        "明确活动目标并给出量化指标",
+        "覆盖 美食节 与 摊位 两个抓手",
+        "给出可直接执行的分阶段动作"
+      ],
+      "checks": {
+        "required_keys": [
+          "title",
+          "goal",
+          "audience",
+          "agenda",
+          "channels",
+          "kpis"
+        ],
+        "keywords": [
+          "美食节",
+          "摊位",
+          "打卡"
+        ],
+        "forbidden": []
+      }
+    },
+    {
+      "id": "ep-017",
+      "input": {
+        "brief": "咖啡新品试饮：写字楼快闪试饮",
+        "audience": "写字楼白领",
+        "budget": "1.2 万元",
+        "duration": "5 天",
+        "goal_hint": "试饮转化",
+        "constraints": [
+          "预算不可超支",
+          "复用现有素材库",
+          "线下与线上同步"
+        ]
+      },
+      "expected_points": [
+        "明确活动目标并给出量化指标",
+        "覆盖 试饮 与 新品 两个抓手",
+        "给出可直接执行的分阶段动作"
+      ],
+      "checks": {
+        "required_keys": [
+          "title",
+          "goal",
+          "audience",
+          "agenda",
+          "channels",
+          "kpis"
+        ],
+        "keywords": [
+          "试饮",
+          "新品",
+          "写字楼"
+        ],
+        "forbidden": []
+      }
+    },
+    {
+      "id": "ep-018",
+      "input": {
+        "brief": "健身房挑战赛：21 天打卡挑战",
+        "audience": "周边居民",
+        "budget": "3.5 万元",
+        "duration": "21 天",
+        "goal_hint": "会员参与",
+        "constraints": [
+          "预算不可超支",
+          "复用现有素材库",
+          "线下与线上同步"
+        ]
+      },
+      "expected_points": [
+        "明确活动目标并给出量化指标",
+        "覆盖 挑战赛 与 打卡 两个抓手",
+        "给出可直接执行的分阶段动作"
+      ],
+      "checks": {
+        "required_keys": [
+          "title",
+          "goal",
+          "audience",
+          "agenda",
+          "channels",
+          "kpis"
+        ],
+        "keywords": [
+          "挑战赛",
+          "打卡",
+          "奖励"
+        ],
+        "forbidden": []
+      }
+    },
+    {
+      "id": "ep-019",
+      "input": {
+        "brief": "母婴专场：0-3 岁家庭专场复购",
+        "audience": "0-3 岁家庭",
+        "budget": "4.5 万元",
+        "duration": "6 天",
+        "goal_hint": "复购提升",
+        "constraints": [
+          "预算不可超支",
+          "复用现有素材库",
+          "线下与线上同步"
+        ]
+      },
+      "expected_points": [
+        "明确活动目标并给出量化指标",
+        "覆盖 母婴 与 专场 两个抓手",
+        "给出可直接执行的分阶段动作"
+      ],
+      "checks": {
+        "required_keys": [
+          "title",
+          "goal",
+          "audience",
+          "agenda",
+          "channels",
+          "kpis"
+        ],
+        "keywords": [
+          "母婴",
+          "专场",
+          "赠品"
+        ],
+        "forbidden": []
+      }
+    },
+    {
+      "id": "ep-020",
+      "input": {
+        "brief": "汽车试驾会：新能源车型周末试驾",
+        "audience": "本地增换购人群",
+        "budget": "18 万元",
+        "duration": "2 天",
+        "goal_hint": "线索留资",
+        "constraints": [
+          "预算不可超支",
+          "复用现有素材库",
+          "线下与线上同步"
+        ]
+      },
+      "expected_points": [
+        "明确活动目标并给出量化指标",
+        "覆盖 试驾 与 留资 两个抓手",
+        "给出可直接执行的分阶段动作"
+      ],
+      "checks": {
+        "required_keys": [
+          "title",
+          "goal",
+          "audience",
+          "agenda",
+          "channels",
+          "kpis"
+        ],
+        "keywords": [
+          "试驾",
+          "留资",
+          "礼包"
+        ],
+        "forbidden": []
+      }
+    }
+  ]
+}

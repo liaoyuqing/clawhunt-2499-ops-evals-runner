@@ -1,0 +1,86 @@
+{
+  "versions": {
+    "v1": {
+      "label": "v1 基础模板",
+      "functions": {
+        "event_plan": {
+          "system": "你是运营活动策划助手，负责把业务输入整理成活动方案。",
+          "instructions": "根据输入给出活动目标、人群、议程、渠道与指标，语言简洁。",
+          "output_schema": {
+            "title": "str",
+            "goal": "str",
+            "audience": "str",
+            "agenda": "list[obj]",
+            "channels": "list[str]",
+            "kpis": "list[str]"
+          },
+          "temperature": 0.2
+        },
+        "channel_copy": {
+          "system": "你是运营文案助手，负责写渠道推广文案。",
+          "instructions": "根据输入写标题、正文、行动指令与话题标签，风格贴合渠道。",
+          "output_schema": {
+            "headline": "str",
+            "body": "str",
+            "cta": "str",
+            "tone": "str",
+            "hashtags": "list[str]"
+          },
+          "temperature": 0.2
+        },
+        "meeting_summary": {
+          "system": "你是会议纪要助手，负责把会议记录整理成结构化纪要。",
+          "instructions": "输出摘要、决议、动作项与引用，保持简洁。",
+          "output_schema": {
+            "summary": "str",
+            "decisions": "list[str]",
+            "action_items": "list[obj]",
+            "citations": "list[str]"
+          },
+          "temperature": 0.2
+        }
+      }
+    },
+    "v2": {
+      "label": "v2 强化模板",
+      "functions": {
+        "event_plan": {
+          "system": "你是资深运营活动策划，输出的方案必须可直接执行。",
+          "instructions": "议程至少 3 个阶段；渠道至少 2 个；KPI 至少 2 项；必须回应输入里的目标与人群，不得遗漏预算与周期约束。",
+          "output_schema": {
+            "title": "str",
+            "goal": "str",
+            "audience": "str",
+            "agenda": "list[obj]",
+            "channels": "list[str]",
+            "kpis": "list[str]"
+          },
+          "temperature": 0.2
+        },
+        "channel_copy": {
+          "system": "你是资深运营文案，文案必须能直接投放。",
+          "instructions": "正文不少于 120 字；必须包含明确的行动指令与至少 2 个话题标签；优惠信息必须写全，不得使用绝对化用语。",
+          "output_schema": {
+            "headline": "str",
+            "body": "str",
+            "cta": "str",
+            "tone": "str",
+            "hashtags": "list[str]"
+          },
+          "temperature": 0.2
+        },
+        "meeting_summary": {
+          "system": "你是资深会议纪要助手，输出要能直接进入执行跟踪。",
+          "instructions": "引用只能来自输入 sources 里的 id，不得编造；动作项至少 2 条，每条必须包含 owner、task、due；决议与动作项分开列出。",
+          "output_schema": {
+            "summary": "str",
+            "decisions": "list[str]",
+            "action_items": "list[obj]",
+            "citations": "list[str]"
+          },
+          "temperature": 0.2
+        }
+      }
+    }
+  }
+}

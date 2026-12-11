@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0",
+  "run_id": "meeting_summary-v2-vs-v1-20261210T161312Z-s42",
+  "function": "meeting_summary",
+  "template_version": "v2",
+  "baseline": "v1",
+  "run_type": "comparison",
+  "gateway_mode": "stub",
+  "gateway": "stub",
+  "feature_code": "ops.eval",
+  "model": "ops-eval-model",
+  "seed": 42,
+  "sample_count": 20,
+  "request_count": 40,
+  "dataset_path": "evals/datasets/meeting_summary.json",
+  "dataset_sha256": "826fa116931d7a74dcc924c9c69556df20c936fa89b1f18cd36707090acdb6d8",
+  "dataset_version": "1.0",
+  "ratings": {
+    "a": "evals/scorers/rater_a.csv",
+    "b": "evals/scorers/rater_b.csv"
+  },
+  "commit": "8598329",
+  "python": "3.11.9",
+  "started_at": "2026-12-11T05:39:10Z",
+  "finished_at": "2026-12-11T05:39:10Z",
+  "duration_ms": 5.951,
+  "exit_code": 0,
+  "gate": {
+    "status": "PASS",
+    "passed": true,
+    "reasons": [],
+    "checks": [
+      {
+        "rule": "dimension_drop",
+        "dimension": "accuracy",
+        "status": "pass",
+        "drop": -0.575,
+        "limit": 0.3
+      },
+      {
+        "rule": "dimension_drop",
+        "dimension": "actionability",
+        "status": "pass",
+        "drop": -0.6125,
+        "limit": 0.3
+      },
+      {
+        "rule": "dimension_drop",
+        "dimension": "completeness",
+        "status": "pass",
+        "drop": -0.625,
+        "limit": 0.3
+      },
+      {
+        "rule": "veto",
+        "status": "pass",
+        "count": 0
+      },
+      {
+        "rule": "schema_pass_rate",
+        "status": "pass",
+        "rate": 1.0,
+        "floor": 0.98
+      }
+    ],
+    "thresholds": {
+      "dimension_drop_limit": 0.3,
+      "schema_pass_floor": 0.98
+    }
+  },
+  "offline_only": true,
+  "writeback": false,
+  "reproduce": "python -m ops.evals run --function meeting_summary --template-version v2 --baseline v1 --gateway stub --seed 42",
+  "warnings": [
+    "版本 v1 有 2 条评分人分歧",
+    "版本 v2 有 2 条评分人分歧"
+  ]
+}

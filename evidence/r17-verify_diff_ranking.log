@@ -1,0 +1,12 @@
+﻿[ok] 恰取前 5（DIFF_LIMIT=5）
+[ok] 按差异分降序，并列按 sample_id 升序: ep-001, ep-002, ep-003, ep-004, ep-005
+[ok] 量级互异且截断点正确: 4.00, 3.50, 3.00, 2.00, 2.00
+[ok] 5 张卡全部为非零差异
+[ok] 并列规则明确：同分按 sample_id 升序
+[ok] 0.5 差异被排除（第 5 名=2.0）
+[ok] 主 CLI 退出码 0（stderr 末行: -）
+[ok] report.html 恰 5 张 data-diff-card
+[ok] report.html 差异分不递增: 4.00, 3.50, 3.00, 3.00, 3.00
+[ok] 第一名至少 4.00（合成评分的最大量级）
+[ok] http 主对比路径仍在 README 登记
+RESULT: PASS diff_cards=5 order=desc tie=sample_id magnitudes=4.0,3.5,3.0,2.0,2.0 cli_cards=5 cli_order=desc http_path=documented

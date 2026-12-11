@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0",
+  "run_id": "event_plan-v1-vs-v1-20261210T161312Z-s42",
+  "function": "event_plan",
+  "template_version": "v1",
+  "baseline": "v1",
+  "run_type": "self-check",
+  "gateway_mode": "stub",
+  "gateway": "stub",
+  "feature_code": "ops.eval",
+  "model": "ops-eval-model",
+  "seed": 42,
+  "sample_count": 20,
+  "request_count": 20,
+  "dataset_path": "evals/datasets/event_plan.json",
+  "dataset_sha256": "69bb932c4330d6857eec252f8edc374efadfad356cac1fb70854b7597e763794",
+  "dataset_version": "1.0",
+  "ratings": {
+    "a": "evals/scorers/rater_a.csv",
+    "b": "evals/scorers/rater_b.csv"
+  },
+  "commit": "8598329",
+  "python": "3.11.9",
+  "started_at": "2026-12-11T05:39:10Z",
+  "finished_at": "2026-12-11T05:39:10Z",
+  "duration_ms": 0.0,
+  "exit_code": 0,
+  "gate": {
+    "status": "PASS",
+    "passed": true,
+    "reasons": [],
+    "checks": [
+      {
+        "rule": "dimension_drop",
+        "dimension": "actionability",
+        "status": "pass",
+        "drop": 0.0,
+        "limit": 0.3
+      },
+      {
+        "rule": "dimension_drop",
+        "dimension": "completeness",
+        "status": "pass",
+        "drop": 0.0,
+        "limit": 0.3
+      },
+      {
+        "rule": "dimension_drop",
+        "dimension": "relevance",
+        "status": "pass",
+        "drop": 0.0,
+        "limit": 0.3
+      },
+      {
+        "rule": "veto",
+        "status": "pass",
+        "count": 0
+      },
+      {
+        "rule": "schema_pass_rate",
+        "status": "pass",
+        "rate": 1.0,
+        "floor": 0.98
+      }
+    ],
+    "thresholds": {
+      "dimension_drop_limit": 0.3,
+      "schema_pass_floor": 0.98
+    }
+  },
+  "offline_only": true,
+  "writeback": false,
+  "reproduce": "python -m ops.evals run --function event_plan --template-version v1 --baseline v1 --gateway stub --seed 42",
+  "warnings": [
+    "版本 v1 有 2 条评分人分歧"
+  ]
+}

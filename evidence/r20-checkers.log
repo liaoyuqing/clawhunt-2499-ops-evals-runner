@@ -1,0 +1,265 @@
+# r20 复核脚本（逐条真实输出）
+
+COMMAND: python scripts/check_score_math.py
+DIM relevance samples=20 ratings=40 sum=142.0 mean=3.55 report=3.55
+DIM completeness samples=20 ratings=40 sum=139.0 mean=3.48 report=3.48
+DIM actionability samples=20 ratings=40 sum=140.0 mean=3.50 report=3.50
+RESULT: PASS dimensions=3 samples=20 raters=2 scores=40 means=3.55,3.48,3.50 report=match
+
+COMMAND: python scripts/check_no_pii.py
+RESULT: PASS files=202 hits=0 html_scripts=0
+
+COMMAND: python scripts/verify_input_guard.py
+verify_input_guard: 输入加固反例演示 + 裸解析静态扫描
+CASE duplicate-key: PASS - 已拒绝: JSON 存在重复键（对象内第 2 个键重复），来源 run.json
+CASE dunder-key: PASS - 已拒绝: 输入含禁止的键名（dunder/原型链），位置 dataset.json
+CASE score-out-of-range: PASS - 已拒绝: CSV 第 2 行 score 高于上限 5.0: rater_a.csv
+CASE oversized: PASS - 已拒绝: 文件超过大小上限 1024 B（实际 2057 B）: huge.json
+CASE deep-nesting: PASS - 已拒绝: 嵌套层级超过上限 32，位置 deep.json.root.n.n.n.n.n.n.n.n.n.n.n.n.n.n.n.n.n.n.n.n.n.n.n.n.n.n.n.n.n.n.n.n
+CASE unknown-field-count: PASS - 丢弃 2 个未知字段
+SCAN files=42 allowed_json_parser=ops/evals/safeload.py
+RESULT: PASS cases=6 bare_json_loads=0 bare_csv_readers=0 files=42
+
+COMMAND: python scripts/check_markdown_safety.py
+FILE evals\runs\ac3-demo\report.md blocks=10 balanced=10 injections=0
+FILE evals\runs\channel_copy-v2-vs-v1-20261210T161312Z-s42\report.md blocks=10 balanced=10 injections=0
+FILE evals\runs\event_plan-v1-vs-v1-20261210T161312Z-s42\report.md blocks=10 balanced=10 injections=0
+FILE evals\runs\event_plan-v2-vs-v1-20261210T161312Z-s42\report.md blocks=10 balanced=10 injections=0
+FILE evals\runs\meeting_summary-v2-vs-v1-20261210T161312Z-s42\report.md blocks=10 balanced=10 injections=0
+FILE evals\runs\selfcheck-demo\report.md blocks=10 balanced=10 injections=0
+RESULT: PASS files=6 injections=0 fences=60 balanced=60
+
+COMMAND: python scripts/check_escape_choke_point.py
+check_escape_choke_point: HTML 转义唯一入口静态自证
+RESULT: PASS file=ops/evals/report.py escape_sites=3 attr_slots=5 dynamic_slots=0 unescaped=0 fstrings=0
+
+COMMAND: python scripts/check_runtime_deps.py
+
+RESULT: PASS runtime_modules=stdlib only external=0 test_only=pytest files=17
+
+COMMAND: python scripts/verify_variance_robustness.py
+ops.evals 波动鲁棒性自证：抖动网关，同模板恒 0 / 退化目标必抓
+Python 3.11.9  seeds=12  function=event_plan  噪声键=(seed,function,template_version,sample_id)
+
+== 1. 同模板矩阵：v1 vs v1，12 个 seed（gate 必须 PASS，drop 必须全 0） ==
+[PASS] seed=1 gate=PASS exit=0  drops=0.0,0.0,0.0
+[PASS] seed=2 gate=PASS exit=0  drops=0.0,0.0,0.0
+[PASS] seed=3 gate=PASS exit=0  drops=0.0,0.0,0.0
+[PASS] seed=4 gate=PASS exit=0  drops=0.0,0.0,0.0
+[PASS] seed=5 gate=PASS exit=0  drops=0.0,0.0,0.0
+[PASS] seed=6 gate=PASS exit=0  drops=0.0,0.0,0.0
+[PASS] seed=7 gate=PASS exit=0  drops=0.0,0.0,0.0
+[PASS] seed=8 gate=PASS exit=0  drops=0.0,0.0,0.0
+[PASS] seed=9 gate=PASS exit=0  drops=0.0,0.0,0.0
+[PASS] seed=10 gate=PASS exit=0  drops=0.0,0.0,0.0
+[PASS] seed=11 gate=PASS exit=0  drops=0.0,0.0,0.0
+[PASS] seed=12 gate=PASS exit=0  drops=0.0,0.0,0.0
+
+== 2. 抖动确定性：同 (seed,function,version,sample) 两次逐字节相同 ==
+[PASS] 同 seed 两次 results.jsonl 逐字节相同  sha256=a5942409b99eeada bytes=21961
+[PASS] 换 seed 后输出确实变化  changed_samples=20
+
+== 3. 退化目标矩阵：v2（relevance -0.5、少一个字段）vs v1，12 个 seed ==
+评分 CSV：v2 的 relevance 改为同一样例 v1 分数 - 0.5，两份评分人共改 40 行
+[PASS] seed=1 gate=FAIL exit=1  relevance_drop=0.500 reasons=2
+[PASS] seed=2 gate=FAIL exit=1  relevance_drop=0.500 reasons=2
+[PASS] seed=3 gate=FAIL exit=1  relevance_drop=0.500 reasons=2
+[PASS] seed=4 gate=FAIL exit=1  relevance_drop=0.500 reasons=2
+[PASS] seed=5 gate=FAIL exit=1  relevance_drop=0.500 reasons=2
+[PASS] seed=6 gate=FAIL exit=1  relevance_drop=0.500 reasons=2
+[PASS] seed=7 gate=FAIL exit=1  relevance_drop=0.500 reasons=2
+[PASS] seed=8 gate=FAIL exit=1  relevance_drop=0.500 reasons=2
+[PASS] seed=9 gate=FAIL exit=1  relevance_drop=0.500 reasons=2
+[PASS] seed=10 gate=FAIL exit=1  relevance_drop=0.500 reasons=2
+[PASS] seed=11 gate=FAIL exit=1  relevance_drop=0.500 reasons=2
+[PASS] seed=12 gate=FAIL exit=1  relevance_drop=0.500 reasons=2
+
+== 4. 对抗文本渲染：样例 id / 输出 / 评分人名 ==
+[PASS] report.md / report.html 正常渲染  md=3935B html=10645B
+[PASS] HTML 全文无 <script
+[PASS] Markdown 围栏外无裸 <script  outside_fence=0
+[PASS] Markdown 围栏成对且长度足够
+
+RESULT: PASS seeds=12 same_template_pass=12 degraded_fail=12 identical=1 adversarial_ok=1
+
+COMMAND: python scripts/verify_http_gateway.py
+[http-gateway] 降分评分：v2 relevance = 同样例 v1 - 0.5，改动 40 行
+[http-gateway] 用例 1/3：stub 自检 v1 vs v1（保留原桩路径）
+  [PASS] stub 自检退出码 0 :: exit=0
+  [PASS] stub 自检闸门 PASS
+  [PASS] stub 自检各维度差值 0
+[http-gateway] 用例 2/3：HttpGateway 自检 v1 vs v1（假 Transport 固定输出）
+  [PASS] HttpGateway 自检退出码 0 :: exit=0
+  [PASS] HttpGateway 自检闸门 PASS
+  [PASS] 同版本差值全 0
+  [PASS] 自检请求数 20 :: requests=20
+  [PASS] 自检并排卡片 5 张 :: cards=5
+[http-gateway] 用例 3/3：HttpGateway 对比 v1 vs v2（降分 0.5）
+  [PASS] 对比运行退出码 1 :: exit=1
+  [PASS] 闸门 FAIL
+  [PASS] relevance 降幅 0.500 且该维度 fail :: drop=0.5
+  [PASS] Schema 100%
+  [PASS] 一票否决 0
+  [PASS] 差异列表 5 条且差值 > 0 :: max_diff=2.5
+  [PASS] 对比并排卡片 5 张 :: cards=5
+  [PASS] 两名评分人均值合并（ep-001 v1 relevance=4.0）
+  [PASS] v1 与 v2 内容不同（受控）
+  [PASS] 对比请求数 40 :: requests=40
+  [PASS] 所有请求 feature_code=ops.eval
+  [PASS] 凭据只进 Authorization 头，不进请求体
+  [PASS] 响应体是合法网关 JSON（output + usage）
+[http-gateway] run_ids: stub-selfcheck http-selfcheck http-v2-vs-v1
+RESULT: PASS cases=3 stub_selfcheck=1 http_pipeline=1 gate_fail=1 diff_cards=5 samples=20 requests=80
+
+COMMAND: python scripts/check_report_csp.py
+files=6 csp=6
+RESULT: PASS files=6 csp=6
+
+COMMAND: python scripts/check_report_offline.py
+check_report_offline: 单文件 HTML 离线自证（无外链 / 无脚本 / 样式内联）
+  evals/runs/ac3-demo/report.html  29766 B  style=1 external_refs=0 scripts=0  OK
+  evals/runs/channel_copy-v2-vs-v1-20261210T161312Z-s42/report.html  24281 B  style=1 external_refs=0 scripts=0  OK
+  evals/runs/event_plan-v1-vs-v1-20261210T161312Z-s42/report.html  24856 B  style=1 external_refs=0 scripts=0  OK
+  evals/runs/event_plan-v2-vs-v1-20261210T161312Z-s42/report.html  29862 B  style=1 external_refs=0 scripts=0  OK
+  evals/runs/meeting_summary-v2-vs-v1-20261210T161312Z-s42/report.html  26590 B  style=1 external_refs=0 scripts=0  OK
+  evals/runs/selfcheck-demo/report.html  24778 B  style=1 external_refs=0 scripts=0  OK
+RESULT: PASS run_dirs=6 files=6 external_refs=0 scripts=0 styles_inline=6
+
+COMMAND: python scripts/check_run_artifacts_no_secrets.py
+RESULT: PASS runs=6 files=30 hits=0 patterns=5
+
+COMMAND: python scripts/check_sample_runs.py
+
+RESULT: PASS run_dirs=6 html=6 diff_cards=5 exit_codes_ok=6
+
+COMMAND: python scripts/check_screenshots.py
+check_screenshots: 验收截图核对（宽度 / 字节数 / sha256 与清单一致）
+  ac3-diffs-paired.png  1416x4862  386491 B  sha256=b1dd8b3ac5d5  OK
+  selfcheck-cards.png  1416x4415  361772 B  sha256=bbd53b19f4de  OK
+  report-full.png  1400x8072  591983 B  sha256=7ebb46a04143  OK
+RESULT: PASS pngs=3 min_width=1400 total_bytes=1340246 manifest=ok
+
+COMMAND: python scripts/repo_stats.py
+category=source         files=  18 bytes=   146598
+category=scripts        files=  24 bytes=   176513
+category=tests          files=  30 bytes=   149631
+category=evidence_logs  files= 109 bytes=   110904
+category=screenshots    files=   3 bytes=  1340246
+category=docs           files=   9 bytes=   167809
+category=data           files=  21 bytes=   135244
+category=other          files=  22 bytes=   642779
+TOTAL files=236 bytes=2869724
+RESULT: PASS files=236 bytes=2869724 source=146598 tests=149631 evidence_logs=110904 screenshots=1340246
+
+COMMAND: python scripts/verify_diff_ranking.py
+[ok] 恰取前 5（DIFF_LIMIT=5）
+[ok] 按差异分降序，并列按 sample_id 升序: ep-001, ep-002, ep-003, ep-004, ep-005
+[ok] 量级互异且截断点正确: 4.00, 3.50, 3.00, 2.00, 2.00
+[ok] 5 张卡全部为非零差异
+[ok] 并列规则明确：同分按 sample_id 升序
+[ok] 0.5 差异被排除（第 5 名=2.0）
+[ok] 主 CLI 退出码 0（stderr 末行: -）
+[ok] report.html 恰 5 张 data-diff-card
+[ok] report.html 差异分不递增: 4.00, 3.50, 3.00, 3.00, 3.00
+[ok] 第一名至少 4.00（合成评分的最大量级）
+[ok] http 主对比路径仍在 README 登记
+RESULT: PASS diff_cards=5 order=desc tie=sample_id magnitudes=4.0,3.5,3.0,2.0,2.0 cli_cards=5 cli_order=desc http_path=documented
+
+COMMAND: python scripts/verify_rating_csv_schema.py
+[ok] 拒绝 missing_column
+[ok] 拒绝 ragged_wide
+[ok] 拒绝 duplicate_header
+[ok] 拒绝 score_exponent
+[ok] 拒绝 score_out_of_range
+[ok] 拒绝 veto_not_bool
+[ok] 坏输入全部拒绝: 6/6
+[ok] loader 留档未知列名: ('mystery',)
+[ok] 未知列不影响运行，退出码 0
+[ok] run.json 记录 ratings.dropped_columns=1
+[ok] warnings 有可读说明
+[ok] 坏评分 CSV 走 CLI 退出码 2
+RESULT: PASS bad_inputs=6 rejected=6 unknown_columns_recorded=1 bad_cli_exit=2
+
+COMMAND: python scripts/verify_determinism.py
+ops.evals 确定性自证
+Python 3.11.9  gateway=stub  seed=42  评分 CSV: evals/scorers/rater_a.csv + evals/scorers/rater_b.csv
+
+== 1. 同一输入连跑两次（event_plan：v2 vs v1） ==
+  [det-a] [ops.evals] dim actionability=4.11 baseline=3.50 delta=+0.61
+  [det-a] [ops.evals] dim completeness=4.10 baseline=3.48 delta=+0.62
+  [det-a] [ops.evals] dim relevance=4.12 baseline=3.55 delta=+0.58
+  [det-a] [ops.evals] GATE: PASS exit=0
+  [det-b] [ops.evals] dim actionability=4.11 baseline=3.50 delta=+0.61
+  [det-b] [ops.evals] dim completeness=4.10 baseline=3.48 delta=+0.62
+  [det-b] [ops.evals] dim relevance=4.12 baseline=3.55 delta=+0.58
+  [det-b] [ops.evals] GATE: PASS exit=0
+[PASS] 两次运行退出码都是 0  exit=[0, 0]
+[PASS] results.jsonl 逐字节相同  sha256=4124b97243f7ec3e bytes=41748
+[PASS] report.md 去掉 run_id/时间戳后逐字节相同  bytes=15007
+[PASS] report.html 去掉 run_id/时间戳后逐字节相同  bytes=29757
+
+== 2. v1 vs v1 自检（各维度差值必须为 0.00） ==
+  actionability: 3.50 vs 3.50 delta=+0.00
+  completeness: 3.48 vs 3.48 delta=+0.00
+  relevance: 3.55 vs 3.55 delta=+0.00
+[PASS] 自检退出码 0 且 GATE: PASS  exit=0
+[PASS] 全部维度 delta 为 0.00  dims=3
+
+== 3. 降分 CSV（v2 的 relevance 改成同一样例 v1 分数减 0.5） ==
+  改写行数: 40
+[PASS] 降分后退出码 1  exit=1
+[PASS] 降分后 GATE: FAIL 且理由含 relevance 与降幅  reason: 维度 relevance 均分下降 0.500，超过阈值 0.30
+  [ops.evals] reason: 维度 relevance 均分下降 0.500，超过阈值 0.30
+
+== 4. 仓库内示例运行 evals/runs/ac3-demo ==
+[PASS] data-diff-card 出现 5 次  cards=5
+[PASS] <script> 为 0  count=0
+[PASS] 无 http(s):// 外链  count=0
+  report.html 字节数: 29766
+
+== 5. 仓库 PII 扫描 scripts/check_no_pii.py ==
+[PASS] check_no_pii.py 退出码 0 且末行 RESULT: PASS  RESULT: PASS files=202 hits=0 html_scripts=0
+
+== 6. 单文件 HTML 离线自证 scripts/check_report_offline.py ==
+[PASS] check_report_offline.py 退出码 0 且末行 RESULT: PASS  RESULT: PASS run_dirs=6 files=6 external_refs=0 scripts=0 styles_inline=6
+
+== 7. 验收截图核对 scripts/check_screenshots.py ==
+[PASS] check_screenshots.py 退出码 0 且末行 RESULT: PASS  RESULT: PASS pngs=3 min_width=1400 total_bytes=1340246 manifest=ok
+
+RESULT: PASS runs=2 identical=2 selfcheck_pass=1 downgrade_fail=1 cards=5 pii_pass=1 offline_pass=1 shots_pass=1
+
+COMMAND: python scripts/check_no_network_default.py
+网络模块仅出现在 gateway.py                            ok
+CLI --gateway 默认 stub                          ok
+CLI 不再读 OPS_EVAL_GATEWAY_MODE                  ok
+RunOptions 默认 gateway_mode=stub                ok
+_build_gateway 默认返回 StubGateway                ok
+validate_gateway_url 拒绝file 协议                 ok
+validate_gateway_url 拒绝回环地址                    ok
+validate_gateway_url 拒绝私有网段                    ok
+validate_gateway_url 拒绝回环主机名                   ok
+超时上限生效                                         ok
+默认自检在禁网环境下 exit 0                              ok
+RESULT: PASS checks=11 network_calls=0
+
+COMMAND: python scripts/check_tls_policy.py
+  [PASS] 源码没有跳过校验的标记（CERT_NONE / verify=False / check_hostname=False） :: hits=0
+  [PASS] 默认 context verify_mode=CERT_REQUIRED :: value=2
+  [PASS] 默认 context check_hostname=True
+  [PASS] UrllibTransport 没有 verify 属性
+  [PASS] HttpGateway 没有 verify 属性
+  [PASS] 默认不加载额外 CA bundle
+  [PASS] 提供 ca_bundle 参数（自签证书显式传 PEM）
+  [PASS] 提供 trust_env_proxy 参数（可关闭环境代理）
+  [PASS] trust_env_proxy=False 时使用 ProxyHandler({})
+  [PASS] 存在 PinnedHTTPSConnection（握手后校验指纹）
+  [PASS] 指纹取自负证书 DER（getpeercert binary_form）
+  [PASS] 存在 PinnedHTTPSHandler（把钉扎接进 urllib）
+  [PASS] 提供 pin_sha256 参数（证书指纹钉扎）
+  [PASS] pin 存在时 opener 装入 PinnedHTTPSHandler
+  [PASS] pin 以规范化元组保存
+  [PASS] 指纹不匹配 → GatewayError(kind=tls) :: kind=tls
+  [PASS] ca_bundle 文件不存在 → GatewayError(kind=config)
+RESULT: PASS file=ops/evals/gateway.py cert_none=0 unverified_context=0 verify_false=0 check_hostname_false=0 verify_attr=absent default_verify=required proxy_switch=present ca_bundle=present pin_sha256=present pin_enforced=tls ca_bundle_missing=rejected
+
+RESULT: PASS checkers=19 failed=0

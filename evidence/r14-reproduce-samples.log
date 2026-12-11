@@ -1,0 +1,9 @@
+﻿  OK   ac3-demo
+  OK   channel_copy-v2-vs-v1-20261210T161312Z-s42
+  OK   event_plan-v1-vs-v1-20261210T161312Z-s42
+  OK   event_plan-v2-vs-v1-20261210T161312Z-s42
+  OK   meeting_summary-v2-vs-v1-20261210T161312Z-s42
+  OK   selfcheck-demo
+
+RESULT: PASS runs=6 identical=6 html=6 results=6 requests=6
+EXIT=0

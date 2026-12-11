@@ -1,0 +1,7 @@
+# 只在「重渲染验收截图」时需要，不是运行期依赖，也不是测试依赖：
+# 仓库里已提交 evidence/shots/*.png，验收直接看提交好的 PNG，CI / pytest 不需要装它。
+#
+#   python -m pip install -r requirements-optional.txt
+#   python -m playwright install chromium
+#   python scripts/render_screenshots.py --write-manifest
+playwright==1.64.1

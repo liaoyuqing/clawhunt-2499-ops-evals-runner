@@ -1,0 +1,12 @@
+﻿EXIT=0
+category=source         files=  18 bytes=   139445
+category=scripts        files=  15 bytes=   104807
+category=tests          files=  21 bytes=   109645
+category=evidence_logs  files=  47 bytes=    39750
+category=screenshots    files=   3 bytes=  1340246
+category=docs           files=   9 bytes=   145324
+category=data           files=  21 bytes=   135246
+category=other          files=  22 bytes=   642168
+TOTAL files=156 bytes=2656631
+excluded=evidence/r13-repo-stats.log
+RESULT: PASS files=156 bytes=2656631 source=139445 tests=109645 evidence_logs=39750 screenshots=1340246

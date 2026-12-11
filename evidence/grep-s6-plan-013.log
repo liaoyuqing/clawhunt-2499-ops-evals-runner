@@ -1,0 +1,5 @@
+pattern=S6-PLAN-013 files_scanned=99 hits=0 (excluded: evidence/grep-s6-plan-013.log)
+pattern=S5-OPS-040 hits=3
+docs/determinism.md:3
+docs/gateway.md:3
+README.md:1

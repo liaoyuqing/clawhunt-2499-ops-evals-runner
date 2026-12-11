@@ -1,0 +1,9 @@
+# r11 tree comparison: local release HEAD vs anonymous codeload tar.gz
+local_commit=f4db55b716347ec884b9c85a1e566080e1601223
+remote_commit=291e626b8b8c97f76c0785aef0dd7ecb91a3c26e
+local_files=121 local_bytes=2554105
+remote_files=121 remote_bytes=2554105
+only_local=0 only_remote=0 changed=0
+# comparison key: relative path + sha256(per file); git metadata and __pycache__ excluded
+# note: the extraction directory additionally held r11-remote-pytest.log, written after extraction; excluded
+RESULT: PASS files=121 identical=121 changed=0

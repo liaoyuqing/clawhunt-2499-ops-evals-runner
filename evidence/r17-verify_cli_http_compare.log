@@ -1,0 +1,62 @@
+﻿# 主 CLI 非桩自证：python -m ops.evals run --gateway http（本地假模型网关）
+# 网关地址: http://127.0.0.1:57553（回环，仅本进程可见；无外部连接）
+# 输出目录: E:\Temp\ops-eval-cli-http-nati57om
+
+## 1) v1 对 v1 自检（http 主链）
+[ops.evals] run_id=cli-http-v1-vs-v1 function=event_plan v1 vs v1 run_type=self-check gateway=http samples=20
+[ops.evals] schema=100.00% veto=0 avg_latency_ms=13.5
+[ops.evals] dim actionability=3.50 baseline=3.50 delta=+0.00
+[ops.evals] dim completeness=3.48 baseline=3.48 delta=+0.00
+[ops.evals] dim relevance=3.55 baseline=3.55 delta=+0.00
+[ops.evals] GATE: PASS exit=0
+[ops.evals] report: E:/Temp/ops-eval-cli-http-nati57om/cli-http-v1-vs-v1/report.md
+[ops.evals] html: E:/Temp/ops-eval-cli-http-nati57om/cli-http-v1-vs-v1/report.html
+  [PASS] 自检 exit=0 :: exit=0
+  [PASS] 自检闸门 PASS :: PASS
+  [PASS] 自检走 http 网关 :: http
+  [PASS] 运行类型 self-check :: self-check
+  [PASS] 自检请求数 20 :: 20
+  [PASS] 自检三个维度差值全 0 :: actionability=0.00,completeness=0.00,relevance=0.00
+
+## 2) v2 对 v1 对比（http 主链）
+[ops.evals] run_id=cli-http-v2-vs-v1 function=event_plan v2 vs v1 run_type=comparison gateway=http samples=20
+[ops.evals] schema=100.00% veto=0 avg_latency_ms=13.3
+[ops.evals] dim actionability=4.11 baseline=3.50 delta=+0.61
+[ops.evals] dim completeness=4.10 baseline=3.48 delta=+0.62
+[ops.evals] dim relevance=4.12 baseline=3.55 delta=+0.58
+[ops.evals] GATE: PASS exit=0
+[ops.evals] report: E:/Temp/ops-eval-cli-http-nati57om/cli-http-v2-vs-v1/report.md
+[ops.evals] html: E:/Temp/ops-eval-cli-http-nati57om/cli-http-v2-vs-v1/report.html
+  [PASS] 对比 exit=0 :: exit=0
+  [PASS] 对比闸门 PASS :: PASS
+  [PASS] 运行类型 comparison :: comparison
+  [PASS] 对比请求数 40 :: 40
+  [PASS] 对比三个维度差值均 > 0 :: actionability=+0.61,completeness=+0.62,relevance=+0.58
+  [PASS] 报告标注网关模式 http
+
+  [PASS] 20/20 样例两版输出不同 :: 20/20
+
+## 3) 下调 relevance 0.5（http 主链，AC2 口径）
+[ops.evals] run_id=cli-http-v2-vs-v1-degraded function=event_plan v2 vs v1 run_type=comparison gateway=http samples=20
+[ops.evals] schema=100.00% veto=0 avg_latency_ms=12.2
+[ops.evals] dim actionability=4.11 baseline=3.50 delta=+0.61
+[ops.evals] dim completeness=4.10 baseline=3.48 delta=+0.62
+[ops.evals] dim relevance=3.05 baseline=3.55 delta=-0.50
+[ops.evals] GATE: FAIL exit=1
+[ops.evals] reason: 维度 relevance 均分下降 0.500，超过阈值 0.30
+[ops.evals] report: E:/Temp/ops-eval-cli-http-nati57om/cli-http-v2-vs-v1-degraded/report.md
+[ops.evals] html: E:/Temp/ops-eval-cli-http-nati57om/cli-http-v2-vs-v1-degraded/report.html
+  [PASS] 降分演示 exit=1 :: exit=1
+  [PASS] 降分演示闸门 FAIL :: FAIL
+  [PASS] FAIL 理由含 relevance 0.500 :: 维度 relevance 均分下降 0.500，超过阈值 0.30
+
+  [PASS] 假网关收到 100 次真实 HTTP 请求 :: 100
+  [PASS] 全部请求 feature_code=ops.eval
+  [PASS] 全部请求 metadata.billing_feature=ops.eval
+  [PASS] 全部请求头 X-Feature-Code=ops.eval
+  [PASS] 假网关无解析失败
+  [PASS] Prompt 判定版本与请求 metadata 一致 :: 0 mismatch
+  [PASS] v1/v2 请求数 60/40 :: 60/40
+
+# 只经回环通信：外部模型未参与，桩网关未被调用（对比输出由 Prompt 里的模板文本决定）
+RESULT: PASS cli_runs=3 http_requests=100 v1_vs_v1=zero-delta v2_vs_v1=delta>0 fail_demo=exit1

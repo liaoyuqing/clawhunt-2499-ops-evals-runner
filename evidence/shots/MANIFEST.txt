@@ -1,0 +1,6 @@
+# evidence/shots 验收截图清单（scripts/render_screenshots.py --write-manifest 生成）
+# 格式: 文件名 宽x高 字节数 sha256
+# 宽度下限 1400px；PNG 均为 evals/runs/*/report.html 的离线渲染，不含外链。
+ac3-diffs-paired.png 1416x4862 386491 sha256=b1dd8b3ac5d55883eb7ef2c3ecd28f0510b4bd73a621a7dc7fa45175b562ba6a
+selfcheck-cards.png 1416x4415 361772 sha256=bbd53b19f4de21b96f193b50c6598b1f0b72af3f442bc6b4fd77a37977e0d58c
+report-full.png 1400x8072 591983 sha256=7ebb46a04143b8a216737066b0ea061d3a49c7cfa9332981bdc50410f7783651

@@ -1,0 +1,10 @@
+﻿verify_input_guard: 输入加固反例演示 + 裸解析静态扫描
+CASE duplicate-key: PASS - 已拒绝: JSON 存在重复键（对象内第 2 个键重复），来源 run.json
+CASE dunder-key: PASS - 已拒绝: 输入含禁止的键名（dunder/原型链），位置 dataset.json
+CASE score-out-of-range: PASS - 已拒绝: CSV 第 2 行 score 高于上限 5.0: rater_a.csv
+CASE oversized: PASS - 已拒绝: 文件超过大小上限 1024 B（实际 2057 B）: huge.json
+CASE deep-nesting: PASS - 已拒绝: 嵌套层级超过上限 32，位置 deep.json.root.n.n.n.n.n.n.n.n.n.n.n.n.n.n.n.n.n.n.n.n.n.n.n.n.n.n.n.n.n.n.n.n
+CASE unknown-field-count: PASS - 丢弃 2 个未知字段
+SCAN files=35 allowed_json_parser=ops/evals/safeload.py
+RESULT: PASS cases=6 bare_json_loads=0 bare_csv_readers=0 files=35
+EXIT=0

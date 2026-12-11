@@ -1,0 +1,5 @@
+﻿DIM relevance samples=20 ratings=40 sum=142.0 mean=3.55 report=3.55
+DIM completeness samples=20 ratings=40 sum=139.0 mean=3.48 report=3.48
+DIM actionability samples=20 ratings=40 sum=140.0 mean=3.50 report=3.50
+RESULT: PASS dimensions=3 samples=20 raters=2 scores=40 means=3.55,3.48,3.50 report=match
+EXIT=0

@@ -1,0 +1,23 @@
+﻿ops.evals AC2 单点演示：某维度评分下调 0.5 -> 闸门 FAIL
+Python 3.11.9  gateway=stub  seed=42
+评分来源：evals/ratings/event_plan/{rater_a,rater_b}.csv（v2 的 relevance 改为同样例 v1 分数 - 0.5，共改 40 行）
+
+$ python -m ops.evals run --function event_plan --template-version v2 --baseline v1 --gateway stub --seed 42 --ratings-a <temp>\ratings\rater_a.csv --ratings-b <temp>\ratings\rater_b.csv --out <temp>\runs --run-id downgrade-half
+  [ops.evals] run_id=downgrade-half function=event_plan v2 vs v1 run_type=comparison gateway=stub samples=20
+  [ops.evals] schema=100.00% veto=0 avg_latency_ms=405.4
+  [ops.evals] dim actionability=4.11 baseline=3.50 delta=+0.61
+  [ops.evals] dim completeness=4.10 baseline=3.48 delta=+0.62
+  [ops.evals] dim relevance=3.05 baseline=3.55 delta=-0.50
+  [ops.evals] GATE: FAIL exit=1
+  [ops.evals] reason: 维度 relevance 均分下降 0.500，超过阈值 0.30
+  [ops.evals] report: <temp>/runs/downgrade-half/report.md
+  [ops.evals] html: <temp>/runs/downgrade-half/report.html
+
+核对：
+  exit_code=1（要求 1）
+  gate=FAIL（要求 FAIL）
+  relevance check: status=fail drop=0.5 limit=0.3
+  reasons=["维度 relevance 均分下降 0.500，超过阈值 0.30"]
+  report.md 结论行：结论：**FAIL** ｜ 运行类型：对比（v1 → v2） ｜ 运行 ID：downgrade-half ｜ 生成时间：2026-12-11T02:20:45Z
+
+RESULT: PASS downgrade=0.5 dimension=relevance gate=FAIL exit_code=1

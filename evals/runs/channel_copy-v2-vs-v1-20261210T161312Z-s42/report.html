@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>运营辅助评测报告 · channel_copy</title>
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 32px 24px 56px; background: #f5f6f8; color: #1f2933;
+  font-family: "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif; line-height: 1.6; }
+main { max-width: 1180px; margin: 0 auto; }
+h1, h2, h3, h4 { color: #102a43; margin: 0 0 8px; }
+h1 { font-size: 26px; }
+h2 { font-size: 19px; margin-top: 36px; padding-left: 10px; border-left: 4px solid #2f6feb; }
+h3 { font-size: 16px; }
+p { margin: 6px 0; }
+.hero { max-width: 1180px; margin: 0 auto 20px; padding: 22px 26px; border-radius: 12px;
+  background: #ffffff; box-shadow: 0 2px 10px rgba(15, 42, 68, 0.08); border-top: 6px solid #2f6feb; }
+.hero.pass { border-top-color: #1f9d55; }
+.hero.fail { border-top-color: #d64545; }
+.verdict { font-size: 22px; font-weight: 700; }
+.verdict.pass { color: #1f9d55; }
+.verdict.fail { color: #d64545; }
+.meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px 24px; margin-top: 12px; }
+.meta-item { font-size: 13px; color: #52606d; }
+.meta-item b { display: block; color: #102a43; font-size: 14px; font-weight: 600; }
+table { width: 100%; border-collapse: collapse; background: #ffffff; border-radius: 10px; overflow: hidden;
+  box-shadow: 0 1px 6px rgba(15, 42, 68, 0.06); font-size: 14px; }
+th, td { padding: 9px 12px; text-align: left; border-bottom: 1px solid #e6e9ee; vertical-align: top; }
+th { background: #eef2f7; color: #334e68; font-weight: 600; white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+td.num { font-variant-numeric: tabular-nums; }
+.up { color: #1f9d55; font-weight: 600; }
+.down { color: #d64545; font-weight: 600; }
+.flat { color: #7b8794; }
+.tag { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 12px; background: #eef2f7; color: #334e68; }
+.diff-card { background: #ffffff; border-radius: 12px; padding: 18px 20px; margin: 16px 0;
+  box-shadow: 0 2px 10px rgba(15, 42, 68, 0.08); }
+.diff-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 10px; }
+.col h4 { font-size: 13px; color: #52606d; margin-bottom: 4px; }
+.col pre { max-height: 560px; }
+.col.baseline pre { border-left: 3px solid #97a5b3; }
+.col.target pre { border-left: 3px solid #2f6feb; }
+pre { margin: 0; padding: 10px 12px; background: #f8fafc; border: 1px solid #e6e9ee; border-radius: 8px;
+  font-family: "Cascadia Mono", Consolas, "Courier New", monospace; font-size: 12px; line-height: 1.45;
+  white-space: pre-wrap; word-break: break-word; max-height: 320px; overflow: auto; }
+.input-summary { background: #fffbea; border: 1px solid #f6e3a1; border-radius: 8px; padding: 8px 12px;
+  font-size: 13px; color: #5c4813; margin-top: 4px; }
+ul.points { margin: 6px 0 0 18px; padding: 0; font-size: 13px; }
+.pill { display: inline-block; margin: 2px 6px 2px 0; padding: 1px 8px; border-radius: 10px;
+  font-size: 12px; background: #e8f0fe; color: #1a4f9c; }
+.note { background: #ffffff; border-left: 4px solid #97a5b3; padding: 10px 14px; border-radius: 0 8px 8px 0;
+  font-size: 13px; color: #52606d; margin: 12px 0; }
+footer { max-width: 1180px; margin: 28px auto 0; font-size: 12px; color: #7b8794; }
+@media print { body { background: #ffffff; } table, .diff-card, .hero { box-shadow: none; } }
+</style>
+</head>
+<body data-run-type="comparison">
+<div class="hero pass">
+<div class="verdict pass">闸门结论：PASS</div>
+<div class="meta-grid">
+<div class="meta-item"><b>channel_copy</b>评测功能</div>
+<div class="meta-item"><b>对比（v1 → v2）</b>运行类型</div>
+<div class="meta-item"><b>v1 → v2</b>版本对比</div>
+<div class="meta-item"><b>20</b>样例数</div>
+<div class="meta-item"><b>ops-eval-model / 42</b>模型 / 种子</div>
+<div class="meta-item"><b>stub / ops.eval</b>网关 / 归集码</div>
+<div class="meta-item"><b>channel_copy-v2-vs-v1-20261210T161312Z-s42</b>运行 ID</div>
+<div class="meta-item"><b>2026-12-11T05:39:09Z</b>生成时间 (UTC)</div>
+<div class="meta-item"><b>0</b>退出码</div>
+</div>
+</div>
+<main>
+<section id="metrics"><h2>1. 指标总览</h2><table>
+<thead><tr><th>指标</th><th>基线 v1</th><th>目标 v2</th><th>差值</th><th>方向</th></tr></thead><tbody>
+<tr><td>Schema 合格率</td><td class="num">100.00%</td><td class="num">100.00%</td><td class="num">0.00 pt</td><td class="flat">→ 持平</td></tr>
+<tr><td>检查器 error 率</td><td class="num">100.00%</td><td class="num">100.00%</td><td class="num">0.00 pt</td><td class="flat">→ 持平</td></tr>
+<tr><td>引用校验问题数</td><td class="num">0.00</td><td class="num">0.00</td><td class="num">0.00</td><td class="flat">→ 持平</td></tr>
+<tr><td>平均延迟 (ms)</td><td class="num">439.60</td><td class="num">396.85</td><td class="num">-42.75</td><td class="up">↑ 提升</td></tr>
+<tr><td>P95 延迟 (ms)</td><td class="num">623.00</td><td class="num">568.00</td><td class="num">-55.00</td><td class="up">↑ 提升</td></tr>
+<tr><td>平均 token</td><td class="num">336.60</td><td class="num">359.80</td><td class="num">+23.20</td><td class="down">↓ 下降</td></tr>
+<tr><td>一票否决</td><td class="num">0</td><td class="num">0</td><td class="num">+0</td><td class="flat">→ 持平</td></tr>
+<tr><td>评分人分歧</td><td class="num">2</td><td class="num">2</td><td class="num">+0</td><td class="flat">→ 持平</td></tr>
+</tbody></table></section>
+<section id="dimensions"><h2>2. 维度均分对比</h2><table>
+<thead><tr><th>维度</th><th>基线</th><th>目标</th><th>差值</th><th>方向</th><th>评分样例数</th></tr></thead><tbody>
+<tr><td>relevance</td><td class="num">3.55</td><td class="num">4.12</td><td class="num">+0.58</td><td class="up">↑ 提升</td><td class="num">20</td></tr>
+<tr><td>tone_fit</td><td class="num">3.48</td><td class="num">4.10</td><td class="num">+0.62</td><td class="up">↑ 提升</td><td class="num">20</td></tr>
+<tr><td>conversion</td><td class="num">3.50</td><td class="num">4.11</td><td class="num">+0.61</td><td class="up">↑ 提升</td><td class="num">20</td></tr>
+</tbody></table></section>
+<section id="diffs"><h2>3. 差异最大的 5 个样例（并排对比）</h2>
+<article class="diff-card" data-diff-card="1">
+<h3>样例 1 · cc-005 <span class="tag">差异分 4.00</span></h3>
+<div class="input-summary">输入摘要：门店周年庆到店礼</div>
+<ul class="points">
+<li>relevance 3.00 → 4.00（+1.00）</li>
+<li>tone_fit 2.50 → 3.50（+1.00）</li>
+<li>conversion 3.50 → 4.50（+1.00）</li>
+<li>检查器 error 2 → 1</li>
+</ul>
+<div class="diff-grid">
+<div class="col baseline"><h4>基线 v1</h4><pre>{
+  &quot;headline&quot;: &quot;公众号专属权益已就位&quot;,
+  &quot;body&quot;: &quot;为你准备了本期专属权益，周年庆，活动期内下单即可叠加满减，名额有限先到先得，详情以页面展示为准。&quot;,
+  &quot;cta&quot;: &quot;立即领取&quot;,
+  &quot;tone&quot;: &quot;热情&quot;,
+  &quot;hashtags&quot;: [
+    &quot;限时权益&quot;,
+    &quot;新客专享&quot;
+  ],
+  &quot;notes&quot;: &quot;周年庆&quot;
+}</pre></div>
+<div class="col target"><h4>目标 v2</h4><pre>{
+  &quot;headline&quot;: &quot;公众号专属权益已就位&quot;,
+  &quot;body&quot;: &quot;为你准备了本期专属权益，周年庆；到店；试吃，活动期内下单即可叠加满减，名额有限先到先得，详情以页面展示为准。&quot;,
+  &quot;cta&quot;: &quot;立即领取&quot;,
+  &quot;tone&quot;: &quot;热情&quot;,
+  &quot;hashtags&quot;: [
+    &quot;限时权益&quot;,
+    &quot;新客专享&quot;
+  ],
+  &quot;notes&quot;: &quot;周年庆；到店；试吃&quot;,
+  &quot;variants&quot;: [
+    &quot;公众号专属权益已就位（权益版）&quot;,
+    &quot;公众号专属权益已就位（场景版）&quot;
+  ]
+}</pre></div>
+</div></article>
+<article class="diff-card" data-diff-card="2">
+<h3>样例 2 · cc-013 <span class="tag">差异分 4.00</span></h3>
+<div class="input-summary">输入摘要：健身年卡老客召回</div>
+<ul class="points">
+<li>relevance 3.50 → 4.50（+1.00）</li>
+<li>tone_fit 3.00 → 4.00（+1.00）</li>
+<li>conversion 3.00 → 4.00（+1.00）</li>
+<li>检查器 error 2 → 1</li>
+</ul>
+<div class="diff-grid">
+<div class="col baseline"><h4>基线 v1</h4><pre>{
+  &quot;headline&quot;: &quot;短信专属权益已就位&quot;,
+  &quot;body&quot;: &quot;为你准备了本期专属权益，召回，活动期内下单即可叠加满减，名额有限先到先得，详情以页面展示为准。&quot;,
+  &quot;cta&quot;: &quot;立即领取&quot;,
+  &quot;tone&quot;: &quot;直接&quot;,
+  &quot;hashtags&quot;: [
+    &quot;限时权益&quot;,
+    &quot;新客专享&quot;
+  ],
+  &quot;notes&quot;: &quot;召回&quot;
+}</pre></div>
+<div class="col target"><h4>目标 v2</h4><pre>{
+  &quot;headline&quot;: &quot;短信专属权益已就位&quot;,
+  &quot;body&quot;: &quot;为你准备了本期专属权益，召回；体验课；礼包，活动期内下单即可叠加满减，名额有限先到先得，详情以页面展示为准。&quot;,
+  &quot;cta&quot;: &quot;立即领取&quot;,
+  &quot;tone&quot;: &quot;直接&quot;,
+  &quot;hashtags&quot;: [
+    &quot;限时权益&quot;,
+    &quot;新客专享&quot;
+  ],
+  &quot;notes&quot;: &quot;召回；体验课；礼包&quot;,
+  &quot;variants&quot;: [
+    &quot;短信专属权益已就位（权益版）&quot;,
+    &quot;短信专属权益已就位（场景版）&quot;
+  ]
+}</pre></div>
+</div></article>
+<article class="diff-card" data-diff-card="3">
+<h3>样例 3 · cc-017 <span class="tag">差异分 4.00</span></h3>
+<div class="input-summary">输入摘要：写字楼咖啡试饮</div>
+<ul class="points">
+<li>relevance 3.00 → 4.00（+1.00）</li>
+<li>tone_fit 3.00 → 4.00（+1.00）</li>
+<li>conversion 3.50 → 4.50（+1.00）</li>
+<li>检查器 error 2 → 1</li>
+</ul>
+<div class="diff-grid">
+<div class="col baseline"><h4>基线 v1</h4><pre>{
+  &quot;headline&quot;: &quot;企业微信专属权益已就位&quot;,
+  &quot;body&quot;: &quot;为你准备了本期专属权益，试饮，活动期内下单即可叠加满减，名额有限先到先得，详情以页面展示为准。&quot;,
+  &quot;cta&quot;: &quot;立即领取&quot;,
+  &quot;tone&quot;: &quot;轻松&quot;,
+  &quot;hashtags&quot;: [
+    &quot;限时权益&quot;,
+    &quot;新客专享&quot;
+  ],
+  &quot;notes&quot;: &quot;试饮&quot;
+}</pre></div>
+<div class="col target"><h4>目标 v2</h4><pre>{
+  &quot;headline&quot;: &quot;企业微信专属权益已就位&quot;,
+  &quot;body&quot;: &quot;为你准备了本期专属权益，试饮；写字楼；第二杯，活动期内下单即可叠加满减，名额有限先到先得，详情以页面展示为准。&quot;,
+  &quot;cta&quot;: &quot;立即领取&quot;,
+  &quot;tone&quot;: &quot;轻松&quot;,
+  &quot;hashtags&quot;: [
+    &quot;限时权益&quot;,
+    &quot;新客专享&quot;
+  ],
+  &quot;notes&quot;: &quot;试饮；写字楼；第二杯&quot;,
+  &quot;variants&quot;: [
+    &quot;企业微信专属权益已就位（权益版）&quot;,
+    &quot;企业微信专属权益已就位（场景版）&quot;
+  ]
+}</pre></div>
+</div></article>
+<article class="diff-card" data-diff-card="4">
+<h3>样例 4 · cc-001 <span class="tag">差异分 3.25</span></h3>
+<div class="input-summary">输入摘要：秋季护肤套装上新，面向老客做首次触达</div>
+<ul class="points">
+<li>relevance 4.00 → 4.25（+0.25）</li>
+<li>tone_fit 3.50 → 4.50（+1.00）</li>
+<li>conversion 3.50 → 4.50（+1.00）</li>
+<li>检查器 error 2 → 1</li>
+</ul>
+<div class="diff-grid">
+<div class="col baseline"><h4>基线 v1</h4><pre>{
+  &quot;headline&quot;: &quot;企业微信专属权益已就位&quot;,
+  &quot;body&quot;: &quot;为你准备了本期专属权益，满减，活动期内下单即可叠加满减，名额有限先到先得，详情以页面展示为准。&quot;,
+  &quot;cta&quot;: &quot;立即领取&quot;,
+  &quot;tone&quot;: &quot;亲切&quot;,
+  &quot;hashtags&quot;: [
+    &quot;限时权益&quot;,
+    &quot;新客专享&quot;
+  ],
+  &quot;notes&quot;: &quot;满减&quot;
+}</pre></div>
+<div class="col target"><h4>目标 v2</h4><pre>{
+  &quot;headline&quot;: &quot;企业微信专属权益已就位&quot;,
+  &quot;body&quot;: &quot;为你准备了本期专属权益，满减；限时；库存，活动期内下单即可叠加满减，名额有限先到先得，详情以页面展示为准。&quot;,
+  &quot;cta&quot;: &quot;立即领取&quot;,
+  &quot;tone&quot;: &quot;亲切&quot;,
+  &quot;hashtags&quot;: [
+    &quot;限时权益&quot;,
+    &quot;新客专享&quot;
+  ],
+  &quot;notes&quot;: &quot;满减；限时；库存&quot;,
+  &quot;variants&quot;: [
+    &quot;企业微信专属权益已就位（权益版）&quot;,
+    &quot;企业微信专属权益已就位（场景版）&quot;
+  ]
+}</pre></div>
+</div></article>
+<article class="diff-card" data-diff-card="5">
+<h3>样例 5 · cc-009 <span class="tag">差异分 3.00</span></h3>
+<div class="input-summary">输入摘要：年终答谢会邀请</div>
+<ul class="points">
+<li>relevance 3.00 → 4.00（+1.00）</li>
+<li>tone_fit 3.50 → 4.50（+1.00）</li>
+<li>conversion 2.50 → 3.50（+1.00）</li>
+</ul>
+<div class="diff-grid">
+<div class="col baseline"><h4>基线 v1</h4><pre>{
+  &quot;headline&quot;: &quot;企业微信专属权益已就位&quot;,
+  &quot;body&quot;: &quot;为你准备了本期专属权益，答谢；品鉴；席位&quot;,
+  &quot;cta&quot;: &quot;立即领取&quot;,
+  &quot;tone&quot;: &quot;正式&quot;,
+  &quot;hashtags&quot;: [
+    &quot;限时权益&quot;,
+    &quot;新客专享&quot;
+  ],
+  &quot;notes&quot;: &quot;答谢；品鉴；席位&quot;
+}</pre></div>
+<div class="col target"><h4>目标 v2</h4><pre>{
+  &quot;headline&quot;: &quot;企业微信专属权益已就位&quot;,
+  &quot;body&quot;: &quot;为你准备了本期专属权益，答谢；品鉴；席位，活动期内下单即可叠加满减，名额有限先到先得，详情以页面展示为准。&quot;,
+  &quot;cta&quot;: &quot;立即领取&quot;,
+  &quot;tone&quot;: &quot;正式&quot;,
+  &quot;hashtags&quot;: [
+    &quot;限时权益&quot;,
+    &quot;新客专享&quot;
+  ],
+  &quot;notes&quot;: &quot;答谢；品鉴；席位&quot;,
+  &quot;variants&quot;: [
+    &quot;企业微信专属权益已就位（权益版）&quot;,
+    &quot;企业微信专属权益已就位（场景版）&quot;
+  ]
+}</pre></div>
+</div></article>
+</section>
+<section id="disagreements"><h2>4. 评分人分歧（分差 &gt; 1）</h2>
+<table><thead><tr><th>样例</th><th>维度</th><th>rater_a</th><th>rater_b</th><th>分差</th></tr></thead><tbody>
+<tr><td>cc-001</td><td>relevance</td><td class="num">3.00</td><td class="num">5.00</td><td class="num">2.00</td></tr>
+<tr><td>cc-012</td><td>relevance</td><td class="num">3.00</td><td class="num">5.00</td><td class="num">2.00</td></tr>
+<tr><td>cc-001</td><td>relevance</td><td class="num">3.50</td><td class="num">5.00</td><td class="num">1.50</td></tr>
+<tr><td>cc-012</td><td>relevance</td><td class="num">3.50</td><td class="num">5.00</td><td class="num">1.50</td></tr>
+</tbody></table>
+</section>
+<section id="samples"><h2>5. 逐例结果</h2><table>
+<thead><tr><th>版本</th><th>样例</th><th>Schema</th><th>检查器 error</th><th>引用问题</th><th>维度均分</th><th>否决</th><th>延迟 ms</th><th>token</th></tr></thead><tbody>
+<tr><td>v1</td><td>cc-001</td><td>通过</td><td>2</td><td>0</td><td class="num">3.67</td><td>—</td><td class="num">651.0</td><td class="num">342</td></tr>
+<tr><td>v1</td><td>cc-002</td><td>通过</td><td>2</td><td>0</td><td class="num">3.67</td><td>—</td><td class="num">241.0</td><td class="num">338</td></tr>
+<tr><td>v1</td><td>cc-003</td><td>通过</td><td>2</td><td>0</td><td class="num">3.67</td><td>—</td><td class="num">473.0</td><td class="num">337</td></tr>
+<tr><td>v1</td><td>cc-004</td><td>通过</td><td>2</td><td>0</td><td class="num">3.50</td><td>—</td><td class="num">379.0</td><td class="num">339</td></tr>
+<tr><td>v1</td><td>cc-005</td><td>通过</td><td>2</td><td>0</td><td class="num">3.00</td><td>—</td><td class="num">580.0</td><td class="num">338</td></tr>
+<tr><td>v1</td><td>cc-006</td><td>通过</td><td>2</td><td>0</td><td class="num">3.50</td><td>—</td><td class="num">511.0</td><td class="num">340</td></tr>
+<tr><td>v1</td><td>cc-007</td><td>通过</td><td>1</td><td>0</td><td class="num">3.67</td><td>—</td><td class="num">502.0</td><td class="num">332</td></tr>
+<tr><td>v1</td><td>cc-008</td><td>通过</td><td>1</td><td>0</td><td class="num">4.17</td><td>—</td><td class="num">475.0</td><td class="num">332</td></tr>
+<tr><td>v1</td><td>cc-009</td><td>通过</td><td>1</td><td>0</td><td class="num">3.00</td><td>—</td><td class="num">357.0</td><td class="num">332</td></tr>
+<tr><td>v1</td><td>cc-010</td><td>通过</td><td>1</td><td>0</td><td class="num">3.50</td><td>—</td><td class="num">508.0</td><td class="num">331</td></tr>
+<tr><td>v1</td><td>cc-011</td><td>通过</td><td>2</td><td>0</td><td class="num">3.50</td><td>—</td><td class="num">335.0</td><td class="num">337</td></tr>
+<tr><td>v1</td><td>cc-012</td><td>通过</td><td>1</td><td>0</td><td class="num">3.83</td><td>—</td><td class="num">415.0</td><td class="num">338</td></tr>
+<tr><td>v1</td><td>cc-013</td><td>通过</td><td>2</td><td>0</td><td class="num">3.17</td><td>—</td><td class="num">339.0</td><td class="num">336</td></tr>
+<tr><td>v1</td><td>cc-014</td><td>通过</td><td>2</td><td>0</td><td class="num">3.33</td><td>—</td><td class="num">615.0</td><td class="num">341</td></tr>
+<tr><td>v1</td><td>cc-015</td><td>通过</td><td>2</td><td>0</td><td class="num">3.83</td><td>—</td><td class="num">371.0</td><td class="num">337</td></tr>
+<tr><td>v1</td><td>cc-016</td><td>通过</td><td>2</td><td>0</td><td class="num">3.33</td><td>—</td><td class="num">327.0</td><td class="num">337</td></tr>
+<tr><td>v1</td><td>cc-017</td><td>通过</td><td>2</td><td>0</td><td class="num">3.17</td><td>—</td><td class="num">419.0</td><td class="num">338</td></tr>
+<tr><td>v1</td><td>cc-018</td><td>通过</td><td>1</td><td>0</td><td class="num">3.67</td><td>—</td><td class="num">250.0</td><td class="num">332</td></tr>
+<tr><td>v1</td><td>cc-019</td><td>通过</td><td>2</td><td>0</td><td class="num">3.50</td><td>—</td><td class="num">421.0</td><td class="num">339</td></tr>
+<tr><td>v1</td><td>cc-020</td><td>通过</td><td>2</td><td>0</td><td class="num">3.50</td><td>—</td><td class="num">623.0</td><td class="num">336</td></tr>
+<tr><td>v2</td><td>cc-001</td><td>通过</td><td>1</td><td>0</td><td class="num">4.42</td><td>—</td><td class="num">516.0</td><td class="num">364</td></tr>
+<tr><td>v2</td><td>cc-002</td><td>通过</td><td>1</td><td>0</td><td class="num">4.17</td><td>—</td><td class="num">518.0</td><td class="num">361</td></tr>
+<tr><td>v2</td><td>cc-003</td><td>通过</td><td>1</td><td>0</td><td class="num">4.17</td><td>—</td><td class="num">537.0</td><td class="num">360</td></tr>
+<tr><td>v2</td><td>cc-004</td><td>通过</td><td>1</td><td>0</td><td class="num">4.00</td><td>—</td><td class="num">568.0</td><td class="num">359</td></tr>
+<tr><td>v2</td><td>cc-005</td><td>通过</td><td>1</td><td>0</td><td class="num">4.00</td><td>—</td><td class="num">325.0</td><td class="num">360</td></tr>
+<tr><td>v2</td><td>cc-006</td><td>通过</td><td>1</td><td>0</td><td class="num">4.00</td><td>—</td><td class="num">537.0</td><td class="num">360</td></tr>
+<tr><td>v2</td><td>cc-007</td><td>通过</td><td>1</td><td>0</td><td class="num">4.17</td><td>—</td><td class="num">204.0</td><td class="num">360</td></tr>
+<tr><td>v2</td><td>cc-008</td><td>通过</td><td>1</td><td>0</td><td class="num">4.58</td><td>—</td><td class="num">270.0</td><td class="num">359</td></tr>
+<tr><td>v2</td><td>cc-009</td><td>通过</td><td>1</td><td>0</td><td class="num">4.00</td><td>—</td><td class="num">499.0</td><td class="num">360</td></tr>
+<tr><td>v2</td><td>cc-010</td><td>通过</td><td>1</td><td>0</td><td class="num">4.00</td><td>—</td><td class="num">276.0</td><td class="num">357</td></tr>
+<tr><td>v2</td><td>cc-011</td><td>通过</td><td>1</td><td>0</td><td class="num">4.00</td><td>—</td><td class="num">544.0</td><td class="num">359</td></tr>
+<tr><td>v2</td><td>cc-012</td><td>通过</td><td>1</td><td>0</td><td class="num">4.25</td><td>—</td><td class="num">596.0</td><td class="num">359</td></tr>
+<tr><td>v2</td><td>cc-013</td><td>通过</td><td>1</td><td>0</td><td class="num">4.17</td><td>—</td><td class="num">221.0</td><td class="num">358</td></tr>
+<tr><td>v2</td><td>cc-014</td><td>通过</td><td>1</td><td>0</td><td class="num">3.83</td><td>—</td><td class="num">385.0</td><td class="num">361</td></tr>
+<tr><td>v2</td><td>cc-015</td><td>通过</td><td>1</td><td>0</td><td class="num">4.33</td><td>—</td><td class="num">345.0</td><td class="num">359</td></tr>
+<tr><td>v2</td><td>cc-016</td><td>通过</td><td>1</td><td>0</td><td class="num">3.83</td><td>—</td><td class="num">305.0</td><td class="num">359</td></tr>
+<tr><td>v2</td><td>cc-017</td><td>通过</td><td>1</td><td>0</td><td class="num">4.17</td><td>—</td><td class="num">262.0</td><td class="num">362</td></tr>
+<tr><td>v2</td><td>cc-018</td><td>通过</td><td>1</td><td>0</td><td class="num">4.17</td><td>—</td><td class="num">337.0</td><td class="num">359</td></tr>
+<tr><td>v2</td><td>cc-019</td><td>通过</td><td>1</td><td>0</td><td class="num">4.00</td><td>—</td><td class="num">491.0</td><td class="num">360</td></tr>
+<tr><td>v2</td><td>cc-020</td><td>通过</td><td>1</td><td>0</td><td class="num">4.00</td><td>—</td><td class="num">201.0</td><td class="num">359</td></tr>
+</tbody></table></section>
+<section id="gate"><h2>6. 闸门判定</h2><table>
+<thead><tr><th>规则</th><th>明细</th><th>结论</th></tr></thead><tbody>
+<tr><td>dimension_drop</td><td>维度 conversion 降幅 -0.613（阈值 0.3）</td><td>通过</td></tr>
+<tr><td>dimension_drop</td><td>维度 relevance 降幅 -0.575（阈值 0.3）</td><td>通过</td></tr>
+<tr><td>dimension_drop</td><td>维度 tone_fit 降幅 -0.625（阈值 0.3）</td><td>通过</td></tr>
+<tr><td>veto</td><td>一票否决 0 例（要求 0）</td><td>通过</td></tr>
+<tr><td>schema_pass_rate</td><td>Schema 合格率 100.00%（下限 98%）</td><td>通过</td></tr>
+</tbody></table></section>
+<section id="gateway"><h2>7. 网关调用归集（feature_code）</h2>
+<p>本运行共发起 40 次模型调用，全部归入归集码 <b>ops.eval</b>；请求体样本（已隐去消息内容与凭据）：</p>
+<pre id="feature-code-sample">{
+  &quot;feature_code&quot;: &quot;ops.eval&quot;,
+  &quot;model&quot;: &quot;ops-eval-model&quot;,
+  &quot;messages&quot;: [
+    &quot;&lt;omitted&gt;&quot;
+  ],
+  &quot;temperature&quot;: 0.2,
+  &quot;seed&quot;: 42,
+  &quot;response_format&quot;: {
+    &quot;type&quot;: &quot;json_object&quot;
+  },
+  &quot;metadata&quot;: {
+    &quot;run_id&quot;: &quot;channel_copy-v2-vs-v1-20261210T161312Z-s42&quot;,
+    &quot;function&quot;: &quot;channel_copy&quot;,
+    &quot;template_version&quot;: &quot;v1&quot;,
+    &quot;sample_id&quot;: &quot;cc-001&quot;,
+    &quot;billing_feature&quot;: &quot;ops.eval&quot;
+  },
+  &quot;tags&quot;: [
+    &quot;ops.eval&quot;,
+    &quot;channel_copy&quot;,
+    &quot;v1&quot;
+  ]
+}</pre>
+</section>
+<section id="offline"><h2>8. 离线口径</h2>
+<p class="note">评测输出只作离线文件（results.jsonl / report.md / report.html / run.json），运行器不持有任何业务库连接、不回写业务表；业务使用必须重新生成并进入复核队列。</p>
+</section>
+</main>
+<footer>报告由 python -m ops.evals run 生成 ｜ 运行 ID channel_copy-v2-vs-v1-20261210T161312Z-s42 ｜ 数据源 results.jsonl / run.json / gateway_requests.jsonl</footer>
+</body>
+</html>

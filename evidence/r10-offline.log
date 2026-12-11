@@ -1,0 +1,8 @@
+check_report_offline: 单文件 HTML 离线自证（无外链 / 无脚本 / 样式内联）
+  evals/runs/ac3-demo/report.html  29498 B  style=1 external_refs=0 scripts=0  OK
+  evals/runs/channel_copy-v2-vs-v1-20261210T161312Z-s42/report.html  24013 B  style=1 external_refs=0 scripts=0  OK
+  evals/runs/event_plan-v1-vs-v1-20261210T161312Z-s42/report.html  24588 B  style=1 external_refs=0 scripts=0  OK
+  evals/runs/event_plan-v2-vs-v1-20261210T161312Z-s42/report.html  29594 B  style=1 external_refs=0 scripts=0  OK
+  evals/runs/meeting_summary-v2-vs-v1-20261210T161312Z-s42/report.html  26322 B  style=1 external_refs=0 scripts=0  OK
+  evals/runs/selfcheck-demo/report.html  24510 B  style=1 external_refs=0 scripts=0  OK
+RESULT: PASS files=6 external_refs=0 scripts=0 styles_inline=6

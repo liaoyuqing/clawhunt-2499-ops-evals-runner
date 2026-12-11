@@ -1,0 +1,7 @@
+﻿COMMAND: python scripts/check_markdown_safety.py --root <temp> (report.md with md image + script tag appended)
+FILE report.md blocks=10 balanced=10 injections=3
+PROBLEM report.md:489 md_image
+PROBLEM report.md:489 external_link
+PROBLEM report.md:490 html_script
+RESULT: FAIL files=1 injections=3 fences=10 balanced=10
+EXIT=1

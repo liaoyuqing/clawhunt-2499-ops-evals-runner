@@ -1,0 +1,46 @@
+ops.evals 确定性自证
+Python 3.11.9  gateway=stub  seed=42  评分 CSV: evals/scorers/rater_a.csv + evals/scorers/rater_b.csv
+
+== 1. 同一输入连跑两次（event_plan：v2 vs v1） ==
+  [det-a] [ops.evals] dim actionability=4.11 baseline=3.50 delta=+0.61
+  [det-a] [ops.evals] dim completeness=4.10 baseline=3.48 delta=+0.62
+  [det-a] [ops.evals] dim relevance=4.12 baseline=3.55 delta=+0.58
+  [det-a] [ops.evals] GATE: PASS exit=0
+  [det-b] [ops.evals] dim actionability=4.11 baseline=3.50 delta=+0.61
+  [det-b] [ops.evals] dim completeness=4.10 baseline=3.48 delta=+0.62
+  [det-b] [ops.evals] dim relevance=4.12 baseline=3.55 delta=+0.58
+  [det-b] [ops.evals] GATE: PASS exit=0
+[PASS] 两次运行退出码都是 0  exit=[0, 0]
+[PASS] results.jsonl 逐字节相同  sha256=4124b97243f7ec3e bytes=41748
+[PASS] report.md 去掉 run_id/时间戳后逐字节相同  bytes=14995
+[PASS] report.html 去掉 run_id/时间戳后逐字节相同  bytes=29489
+
+== 2. v1 vs v1 自检（各维度差值必须为 0.00） ==
+  actionability: 3.50 vs 3.50 delta=+0.00
+  completeness: 3.48 vs 3.48 delta=+0.00
+  relevance: 3.55 vs 3.55 delta=+0.00
+[PASS] 自检退出码 0 且 GATE: PASS  exit=0
+[PASS] 全部维度 delta 为 0.00  dims=3
+
+== 3. 降分 CSV（v2 的 relevance 改成同一样例 v1 分数减 0.5） ==
+  改写行数: 40
+[PASS] 降分后退出码 1  exit=1
+[PASS] 降分后 GATE: FAIL 且理由含 relevance 与降幅  reason: 维度 relevance 均分下降 0.500，超过阈值 0.30
+  [ops.evals] reason: 维度 relevance 均分下降 0.500，超过阈值 0.30
+
+== 4. 仓库内示例运行 evals/runs/ac3-demo ==
+[PASS] data-diff-card 出现 5 次  cards=5
+[PASS] <script> 为 0  count=0
+[PASS] 无 http(s):// 外链  count=0
+  report.html 字节数: 29498
+
+== 5. 仓库 PII 扫描 scripts/check_no_pii.py ==
+[PASS] check_no_pii.py 退出码 0 且末行 RESULT: PASS  RESULT: PASS files=98 hits=0 html_scripts=0
+
+== 6. 单文件 HTML 离线自证 scripts/check_report_offline.py ==
+[PASS] check_report_offline.py 退出码 0 且末行 RESULT: PASS  RESULT: PASS files=6 external_refs=0 scripts=0 styles_inline=6
+
+== 7. 验收截图核对 scripts/check_screenshots.py ==
+[PASS] check_screenshots.py 退出码 0 且末行 RESULT: PASS  RESULT: PASS pngs=3 min_width=1400 total_bytes=1340246 manifest=ok
+
+RESULT: PASS runs=2 identical=2 selfcheck_pass=1 downgrade_fail=1 cards=5 pii_pass=1 offline_pass=1 shots_pass=1

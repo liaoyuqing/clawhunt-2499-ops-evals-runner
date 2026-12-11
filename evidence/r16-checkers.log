@@ -1,0 +1,57 @@
+# r16 checker suite (real command tails, generated 2026-12-11)
+
+$ python scripts/check_score_math.py
+RESULT: PASS dimensions=3 samples=20 raters=2 scores=40 means=3.55,3.48,3.50 report=match
+EXIT=0
+
+$ python scripts/check_no_pii.py
+RESULT: PASS files=170 hits=0 html_scripts=0
+EXIT=0
+
+$ python scripts/verify_input_guard.py
+RESULT: PASS cases=6 bare_json_loads=0 bare_csv_readers=0 files=38
+EXIT=0
+
+$ python scripts/check_markdown_safety.py
+RESULT: PASS files=6 injections=0 fences=60 balanced=60
+EXIT=0
+
+$ python scripts/check_escape_choke_point.py
+RESULT: PASS file=ops/evals/report.py escape_sites=3 attr_slots=5 dynamic_slots=0 unescaped=0 fstrings=0
+EXIT=0
+
+$ python scripts/check_runtime_deps.py
+RESULT: PASS runtime_modules=stdlib only external=0 test_only=pytest files=17
+EXIT=0
+
+$ python scripts/verify_variance_robustness.py
+RESULT: PASS seeds=12 same_template_pass=12 degraded_fail=12 identical=1 adversarial_ok=1
+EXIT=0
+
+$ python scripts/verify_http_gateway.py
+RESULT: PASS cases=3 stub_selfcheck=1 http_pipeline=1 gate_fail=1 diff_cards=5 samples=20 requests=80
+EXIT=0
+
+$ python scripts/check_report_csp.py
+RESULT: PASS files=6 csp=6
+EXIT=0
+
+$ python scripts/check_sample_runs.py
+RESULT: PASS run_dirs=6 html=6 diff_cards=5 exit_codes_ok=6
+EXIT=0
+
+$ python scripts/check_report_offline.py
+RESULT: PASS run_dirs=6 files=6 external_refs=0 scripts=0 styles_inline=6
+EXIT=0
+
+$ python scripts/check_tls_policy.py
+RESULT: PASS file=ops/evals/gateway.py cert_none=0 unverified_context=0 verify_false=0 check_hostname_false=0 verify_attr=absent default_verify=required proxy_switch=present ca_bundle=present pin_sha256=present pin_enforced=tls ca_bundle_missing=rejected
+EXIT=0
+
+$ python scripts/check_no_network_default.py
+RESULT: PASS checks=11 network_calls=0
+EXIT=0
+
+$ python scripts/check_screenshots.py
+RESULT: PASS pngs=3 min_width=1400 total_bytes=1340246 manifest=ok
+EXIT=0

@@ -1,0 +1,15 @@
+# r19 默认 CLI（不传 --gateway，默认 stub）event_plan v2-vs-v1
+COMMAND: python -m ops.evals run --function event_plan --template-version v2 --baseline v1 --out ../tools_tmp/r19-evidence --run-id r19-default-v2-vs-v1
+[ops.evals] run_id=r19-default-v2-vs-v1 function=event_plan v2 vs v1 run_type=comparison gateway=stub samples=20
+[ops.evals] schema=100.00% veto=0 avg_latency_ms=405.4
+[ops.evals] dim actionability=4.11 baseline=3.50 delta=+0.61
+[ops.evals] dim completeness=4.10 baseline=3.48 delta=+0.62
+[ops.evals] dim relevance=4.12 baseline=3.55 delta=+0.58
+[ops.evals] GATE: PASS exit=0
+[ops.evals] report: ../tools_tmp/r19-evidence/r19-default-v2-vs-v1/report.md
+[ops.evals] html: ../tools_tmp/r19-evidence/r19-default-v2-vs-v1/report.html
+run_type=comparison gateway=stub requests=40
+diff_cards=5
+deltas=relevance:+0.58,completeness:+0.62,actionability:+0.61
+outputs_differ=20/20
+RESULT: PASS diff_cards=5 outputs_differ=20 gate=PASS

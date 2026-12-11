@@ -1,0 +1,5 @@
+check_screenshots: 验收截图核对（宽度 / 字节数 / sha256 与清单一致）
+  ac3-diffs-paired.png  1416x4862  386491 B  sha256=b1dd8b3ac5d5  OK
+  selfcheck-cards.png  1416x4415  361772 B  sha256=bbd53b19f4de  OK
+  report-full.png  1400x8072  591983 B  sha256=7ebb46a04143  OK
+RESULT: PASS pngs=3 min_width=1400 total_bytes=1340246 manifest=ok

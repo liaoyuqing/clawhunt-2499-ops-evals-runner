@@ -1,0 +1,15 @@
+# r19 默认 CLI 自检（不传 --gateway，默认 stub）event_plan v1-vs-v1
+COMMAND: python -m ops.evals run --function event_plan --template-version v1 --baseline v1 --out ../tools_tmp/r19-evidence --run-id r19-default-v1-vs-v1
+[ops.evals] run_id=r19-default-v1-vs-v1 function=event_plan v1 vs v1 run_type=self-check gateway=stub samples=20
+[ops.evals] schema=100.00% veto=0 avg_latency_ms=408.9
+[ops.evals] dim actionability=3.50 baseline=3.50 delta=+0.00
+[ops.evals] dim completeness=3.48 baseline=3.48 delta=+0.00
+[ops.evals] dim relevance=3.55 baseline=3.55 delta=+0.00
+[ops.evals] GATE: PASS exit=0
+[ops.evals] report: ../tools_tmp/r19-evidence/r19-default-v1-vs-v1/report.md
+[ops.evals] html: ../tools_tmp/r19-evidence/r19-default-v1-vs-v1/report.html
+run_type=self-check gateway=stub requests=20
+diff_cards=5
+deltas=relevance:0.00,completeness:0.00,actionability:0.00
+outputs_stable=20/20
+RESULT: PASS diff_cards=5 zero_delta=1 gate=PASS

@@ -1,0 +1,3 @@
+﻿check_escape_choke_point: HTML 转义唯一入口静态自证
+RESULT: PASS file=ops/evals/report.py escape_sites=3 attr_slots=5 dynamic_slots=0 unescaped=0 fstrings=0
+EXIT=0

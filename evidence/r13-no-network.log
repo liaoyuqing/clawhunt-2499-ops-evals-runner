@@ -1,0 +1,13 @@
+﻿EXIT=0
+网络模块仅出现在 gateway.py                            ok
+CLI --gateway 默认 stub                          ok
+CLI 不再读 OPS_EVAL_GATEWAY_MODE                  ok
+RunOptions 默认 gateway_mode=stub                ok
+_build_gateway 默认返回 StubGateway                ok
+validate_gateway_url 拒绝file 协议                 ok
+validate_gateway_url 拒绝回环地址                    ok
+validate_gateway_url 拒绝私有网段                    ok
+validate_gateway_url 拒绝回环主机名                   ok
+超时上限生效                                         ok
+默认自检在禁网环境下 exit 0                              ok
+RESULT: PASS checks=11 network_calls=0

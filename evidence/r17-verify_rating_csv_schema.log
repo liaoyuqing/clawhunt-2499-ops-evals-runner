@@ -1,0 +1,13 @@
+﻿[ok] 拒绝 missing_column
+[ok] 拒绝 ragged_wide
+[ok] 拒绝 duplicate_header
+[ok] 拒绝 score_exponent
+[ok] 拒绝 score_out_of_range
+[ok] 拒绝 veto_not_bool
+[ok] 坏输入全部拒绝: 6/6
+[ok] loader 留档未知列名: ('mystery',)
+[ok] 未知列不影响运行，退出码 0
+[ok] run.json 记录 ratings.dropped_columns=1
+[ok] warnings 有可读说明
+[ok] 坏评分 CSV 走 CLI 退出码 2
+RESULT: PASS bad_inputs=6 rejected=6 unknown_columns_recorded=1 bad_cli_exit=2

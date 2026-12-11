@@ -1,0 +1,691 @@
+{
+  "function": "channel_copy",
+  "dataset_version": "1.0",
+  "dimensions": [
+    "relevance",
+    "tone_fit",
+    "conversion"
+  ],
+  "samples": [
+    {
+      "id": "cc-001",
+      "input": {
+        "brief": "秋季护肤套装上新，面向老客做首次触达",
+        "channel": "企业微信",
+        "audience": "存量女性会员",
+        "tone": "亲切",
+        "offer": "满 299 减 50",
+        "length_limit": 220
+      },
+      "expected_points": [
+        "开头点明权益与适用人群",
+        "覆盖 满减 信息",
+        "结尾给出明确行动指令"
+      ],
+      "checks": {
+        "required_keys": [
+          "headline",
+          "body",
+          "cta",
+          "tone",
+          "hashtags"
+        ],
+        "keywords": [
+          "满减",
+          "限时",
+          "库存"
+        ],
+        "min_body_chars": 60,
+        "forbidden": [
+          "绝对化用语"
+        ]
+      }
+    },
+    {
+      "id": "cc-002",
+      "input": {
+        "brief": "618 家电清洁套餐第二件半价",
+        "channel": "朋友圈",
+        "audience": "有家庭用户",
+        "tone": "利落",
+        "offer": "第二件半价",
+        "length_limit": 220
+      },
+      "expected_points": [
+        "开头点明权益与适用人群",
+        "覆盖 半价 信息",
+        "结尾给出明确行动指令"
+      ],
+      "checks": {
+        "required_keys": [
+          "headline",
+          "body",
+          "cta",
+          "tone",
+          "hashtags"
+        ],
+        "keywords": [
+          "半价",
+          "预约",
+          "名额"
+        ],
+        "min_body_chars": 60,
+        "forbidden": [
+          "绝对化用语"
+        ]
+      }
+    },
+    {
+      "id": "cc-003",
+      "input": {
+        "brief": "会员日券包开抢提醒",
+        "channel": "短信",
+        "audience": "存量会员",
+        "tone": "简洁",
+        "offer": "券包 6 折",
+        "length_limit": 220
+      },
+      "expected_points": [
+        "开头点明权益与适用人群",
+        "覆盖 券包 信息",
+        "结尾给出明确行动指令"
+      ],
+      "checks": {
+        "required_keys": [
+          "headline",
+          "body",
+          "cta",
+          "tone",
+          "hashtags"
+        ],
+        "keywords": [
+          "券包",
+          "会员日",
+          "有效期"
+        ],
+        "min_body_chars": 60,
+        "forbidden": [
+          "绝对化用语"
+        ]
+      }
+    },
+    {
+      "id": "cc-004",
+      "input": {
+        "brief": "新品轻食代餐首发种草",
+        "channel": "小红书",
+        "audience": "健身人群",
+        "tone": "轻快",
+        "offer": "首发尝鲜价",
+        "length_limit": 220
+      },
+      "expected_points": [
+        "开头点明权益与适用人群",
+        "覆盖 轻食 信息",
+        "结尾给出明确行动指令"
+      ],
+      "checks": {
+        "required_keys": [
+          "headline",
+          "body",
+          "cta",
+          "tone",
+          "hashtags"
+        ],
+        "keywords": [
+          "轻食",
+          "低卡",
+          "成分"
+        ],
+        "min_body_chars": 60,
+        "forbidden": [
+          "绝对化用语"
+        ]
+      }
+    },
+    {
+      "id": "cc-005",
+      "input": {
+        "brief": "门店周年庆到店礼",
+        "channel": "公众号",
+        "audience": "周边社区居民",
+        "tone": "热情",
+        "offer": "到店送试吃",
+        "length_limit": 220
+      },
+      "expected_points": [
+        "开头点明权益与适用人群",
+        "覆盖 周年庆 信息",
+        "结尾给出明确行动指令"
+      ],
+      "checks": {
+        "required_keys": [
+          "headline",
+          "body",
+          "cta",
+          "tone",
+          "hashtags"
+        ],
+        "keywords": [
+          "周年庆",
+          "到店",
+          "试吃"
+        ],
+        "min_body_chars": 60,
+        "forbidden": [
+          "绝对化用语"
+        ]
+      }
+    },
+    {
+      "id": "cc-006",
+      "input": {
+        "brief": "社区团购明日开团通知",
+        "channel": "社群",
+        "audience": "小区家庭",
+        "tone": "口语",
+        "offer": "拼团立减 10 元",
+        "length_limit": 220
+      },
+      "expected_points": [
+        "开头点明权益与适用人群",
+        "覆盖 开团 信息",
+        "结尾给出明确行动指令"
+      ],
+      "checks": {
+        "required_keys": [
+          "headline",
+          "body",
+          "cta",
+          "tone",
+          "hashtags"
+        ],
+        "keywords": [
+          "开团",
+          "自提",
+          "拼团"
+        ],
+        "min_body_chars": 60,
+        "forbidden": [
+          "绝对化用语"
+        ]
+      }
+    },
+    {
+      "id": "cc-007",
+      "input": {
+        "brief": "开学季文具礼盒预售",
+        "channel": "朋友圈",
+        "audience": "学生家长",
+        "tone": "温和",
+        "offer": "预售立减 20",
+        "length_limit": 220
+      },
+      "expected_points": [
+        "开头点明权益与适用人群",
+        "覆盖 开学 信息",
+        "结尾给出明确行动指令"
+      ],
+      "checks": {
+        "required_keys": [
+          "headline",
+          "body",
+          "cta",
+          "tone",
+          "hashtags"
+        ],
+        "keywords": [
+          "开学",
+          "礼盒",
+          "预售"
+        ],
+        "min_body_chars": 60,
+        "forbidden": [
+          "绝对化用语"
+        ]
+      }
+    },
+    {
+      "id": "cc-008",
+      "input": {
+        "brief": "亲子乐园暑期套票",
+        "channel": "视频号",
+        "audience": "亲子家庭",
+        "tone": "活泼",
+        "offer": "套票 8 折",
+        "length_limit": 220
+      },
+      "expected_points": [
+        "开头点明权益与适用人群",
+        "覆盖 套票 信息",
+        "结尾给出明确行动指令"
+      ],
+      "checks": {
+        "required_keys": [
+          "headline",
+          "body",
+          "cta",
+          "tone",
+          "hashtags"
+        ],
+        "keywords": [
+          "套票",
+          "亲子",
+          "预约"
+        ],
+        "min_body_chars": 60,
+        "forbidden": [
+          "绝对化用语"
+        ]
+      }
+    },
+    {
+      "id": "cc-009",
+      "input": {
+        "brief": "年终答谢会邀请",
+        "channel": "企业微信",
+        "audience": "核心客户",
+        "tone": "正式",
+        "offer": "专属品鉴席位",
+        "length_limit": 220
+      },
+      "expected_points": [
+        "开头点明权益与适用人群",
+        "覆盖 答谢 信息",
+        "结尾给出明确行动指令"
+      ],
+      "checks": {
+        "required_keys": [
+          "headline",
+          "body",
+          "cta",
+          "tone",
+          "hashtags"
+        ],
+        "keywords": [
+          "答谢",
+          "品鉴",
+          "席位"
+        ],
+        "min_body_chars": 60,
+        "forbidden": [
+          "绝对化用语"
+        ]
+      }
+    },
+    {
+      "id": "cc-010",
+      "input": {
+        "brief": "潮玩联名限量发售",
+        "channel": "抖音",
+        "audience": "潮流人群",
+        "tone": "燃",
+        "offer": "限量抽签",
+        "length_limit": 220
+      },
+      "expected_points": [
+        "开头点明权益与适用人群",
+        "覆盖 联名 信息",
+        "结尾给出明确行动指令"
+      ],
+      "checks": {
+        "required_keys": [
+          "headline",
+          "body",
+          "cta",
+          "tone",
+          "hashtags"
+        ],
+        "keywords": [
+          "联名",
+          "限量",
+          "抽签"
+        ],
+        "min_body_chars": 60,
+        "forbidden": [
+          "绝对化用语"
+        ]
+      }
+    },
+    {
+      "id": "cc-011",
+      "input": {
+        "brief": "香氛快闪店打卡活动",
+        "channel": "小红书",
+        "audience": "商圈客流",
+        "tone": "文艺",
+        "offer": "打卡领小样",
+        "length_limit": 220
+      },
+      "expected_points": [
+        "开头点明权益与适用人群",
+        "覆盖 快闪 信息",
+        "结尾给出明确行动指令"
+      ],
+      "checks": {
+        "required_keys": [
+          "headline",
+          "body",
+          "cta",
+          "tone",
+          "hashtags"
+        ],
+        "keywords": [
+          "快闪",
+          "打卡",
+          "小样"
+        ],
+        "min_body_chars": 60,
+        "forbidden": [
+          "绝对化用语"
+        ]
+      }
+    },
+    {
+      "id": "cc-012",
+      "input": {
+        "brief": "母婴社群邀请有礼",
+        "channel": "社群",
+        "audience": "宝妈社群",
+        "tone": "亲切",
+        "offer": "邀请得积分",
+        "length_limit": 220
+      },
+      "expected_points": [
+        "开头点明权益与适用人群",
+        "覆盖 邀请 信息",
+        "结尾给出明确行动指令"
+      ],
+      "checks": {
+        "required_keys": [
+          "headline",
+          "body",
+          "cta",
+          "tone",
+          "hashtags"
+        ],
+        "keywords": [
+          "邀请",
+          "积分",
+          "社群"
+        ],
+        "min_body_chars": 60,
+        "forbidden": [
+          "绝对化用语"
+        ]
+      }
+    },
+    {
+      "id": "cc-013",
+      "input": {
+        "brief": "健身年卡老客召回",
+        "channel": "短信",
+        "audience": "沉睡会员",
+        "tone": "直接",
+        "offer": "回归礼包",
+        "length_limit": 220
+      },
+      "expected_points": [
+        "开头点明权益与适用人群",
+        "覆盖 召回 信息",
+        "结尾给出明确行动指令"
+      ],
+      "checks": {
+        "required_keys": [
+          "headline",
+          "body",
+          "cta",
+          "tone",
+          "hashtags"
+        ],
+        "keywords": [
+          "召回",
+          "体验课",
+          "礼包"
+        ],
+        "min_body_chars": 60,
+        "forbidden": [
+          "绝对化用语"
+        ]
+      }
+    },
+    {
+      "id": "cc-014",
+      "input": {
+        "brief": "SaaS 行业沙龙报名",
+        "channel": "公众号",
+        "audience": "企业 IT 负责人",
+        "tone": "专业",
+        "offer": "限 30 席",
+        "length_limit": 220
+      },
+      "expected_points": [
+        "开头点明权益与适用人群",
+        "覆盖 沙龙 信息",
+        "结尾给出明确行动指令"
+      ],
+      "checks": {
+        "required_keys": [
+          "headline",
+          "body",
+          "cta",
+          "tone",
+          "hashtags"
+        ],
+        "keywords": [
+          "沙龙",
+          "案例",
+          "席位"
+        ],
+        "min_body_chars": 60,
+        "forbidden": [
+          "绝对化用语"
+        ]
+      }
+    },
+    {
+      "id": "cc-015",
+      "input": {
+        "brief": "黑五 3C 配件促销",
+        "channel": "短信",
+        "audience": "海外用户",
+        "tone": "简洁",
+        "offer": "黑五 5 折",
+        "length_limit": 220
+      },
+      "expected_points": [
+        "开头点明权益与适用人群",
+        "覆盖 黑五 信息",
+        "结尾给出明确行动指令"
+      ],
+      "checks": {
+        "required_keys": [
+          "headline",
+          "body",
+          "cta",
+          "tone",
+          "hashtags"
+        ],
+        "keywords": [
+          "黑五",
+          "折扣",
+          "物流"
+        ],
+        "min_body_chars": 60,
+        "forbidden": [
+          "绝对化用语"
+        ]
+      }
+    },
+    {
+      "id": "cc-016",
+      "input": {
+        "brief": "美食节市集招募",
+        "channel": "公众号",
+        "audience": "本地餐饮商户",
+        "tone": "热情",
+        "offer": "摊位费减免",
+        "length_limit": 220
+      },
+      "expected_points": [
+        "开头点明权益与适用人群",
+        "覆盖 市集 信息",
+        "结尾给出明确行动指令"
+      ],
+      "checks": {
+        "required_keys": [
+          "headline",
+          "body",
+          "cta",
+          "tone",
+          "hashtags"
+        ],
+        "keywords": [
+          "市集",
+          "摊位",
+          "报名"
+        ],
+        "min_body_chars": 60,
+        "forbidden": [
+          "绝对化用语"
+        ]
+      }
+    },
+    {
+      "id": "cc-017",
+      "input": {
+        "brief": "写字楼咖啡试饮",
+        "channel": "企业微信",
+        "audience": "写字楼白领",
+        "tone": "轻松",
+        "offer": "试饮第二杯半价",
+        "length_limit": 220
+      },
+      "expected_points": [
+        "开头点明权益与适用人群",
+        "覆盖 试饮 信息",
+        "结尾给出明确行动指令"
+      ],
+      "checks": {
+        "required_keys": [
+          "headline",
+          "body",
+          "cta",
+          "tone",
+          "hashtags"
+        ],
+        "keywords": [
+          "试饮",
+          "写字楼",
+          "第二杯"
+        ],
+        "min_body_chars": 60,
+        "forbidden": [
+          "绝对化用语"
+        ]
+      }
+    },
+    {
+      "id": "cc-018",
+      "input": {
+        "brief": "21 天打卡挑战招募",
+        "channel": "社群",
+        "audience": "周边居民",
+        "tone": "鼓励",
+        "offer": "完成打卡返现",
+        "length_limit": 220
+      },
+      "expected_points": [
+        "开头点明权益与适用人群",
+        "覆盖 打卡 信息",
+        "结尾给出明确行动指令"
+      ],
+      "checks": {
+        "required_keys": [
+          "headline",
+          "body",
+          "cta",
+          "tone",
+          "hashtags"
+        ],
+        "keywords": [
+          "打卡",
+          "挑战赛",
+          "返现"
+        ],
+        "min_body_chars": 60,
+        "forbidden": [
+          "绝对化用语"
+        ]
+      }
+    },
+    {
+      "id": "cc-019",
+      "input": {
+        "brief": "母婴专场赠品活动",
+        "channel": "朋友圈",
+        "audience": "0-3 岁家庭",
+        "tone": "温和",
+        "offer": "满赠婴儿礼盒",
+        "length_limit": 220
+      },
+      "expected_points": [
+        "开头点明权益与适用人群",
+        "覆盖 专场 信息",
+        "结尾给出明确行动指令"
+      ],
+      "checks": {
+        "required_keys": [
+          "headline",
+          "body",
+          "cta",
+          "tone",
+          "hashtags"
+        ],
+        "keywords": [
+          "专场",
+          "赠品",
+          "满赠"
+        ],
+        "min_body_chars": 60,
+        "forbidden": [
+          "绝对化用语"
+        ]
+      }
+    },
+    {
+      "id": "cc-020",
+      "input": {
+        "brief": "新能源试驾会邀约",
+        "channel": "短信",
+        "audience": "增换购人群",
+        "tone": "专业",
+        "offer": "试驾送礼包",
+        "length_limit": 220
+      },
+      "expected_points": [
+        "开头点明权益与适用人群",
+        "覆盖 试驾 信息",
+        "结尾给出明确行动指令"
+      ],
+      "checks": {
+        "required_keys": [
+          "headline",
+          "body",
+          "cta",
+          "tone",
+          "hashtags"
+        ],
+        "keywords": [
+          "试驾",
+          "礼包",
+          "预约"
+        ],
+        "min_body_chars": 60,
+        "forbidden": [
+          "绝对化用语"
+        ]
+      }
+    }
+  ]
+}

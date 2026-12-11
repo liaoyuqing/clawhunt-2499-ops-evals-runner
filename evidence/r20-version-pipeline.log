@@ -1,0 +1,8 @@
+# r20 按版本评分/逐样本配对/引用片段 自证
+case: only a-1/relevance differs between v1 and v2; a-2 unchanged
+loads: rater_a=2 rater_b=2 (v1, v2 each read once)
+merge: v1, v2 separately
+means: baseline=3.00 target=2.50 delta=-0.50
+veto: baseline=0 target=1 (version-scoped row)
+citation_quote: exact match PASS; cross-source quote FAIL
+RESULT: PASS per_version_loads=4 merged_versions=2 sample_delta=-0.50 veto_v1=0 veto_v2=1 citation_exact=pass citation_mismatch=caught

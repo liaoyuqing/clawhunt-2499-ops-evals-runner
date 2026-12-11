@@ -1,0 +1,43 @@
+ops.evals 波动鲁棒性自证：抖动网关，同模板恒 0 / 退化目标必抓
+Python 3.11.9  seeds=12  function=event_plan  噪声键=(seed,function,template_version,sample_id)
+
+== 1. 同模板矩阵：v1 vs v1，12 个 seed（gate 必须 PASS，drop 必须全 0） ==
+[PASS] seed=1 gate=PASS exit=0  drops=0.0,0.0,0.0
+[PASS] seed=2 gate=PASS exit=0  drops=0.0,0.0,0.0
+[PASS] seed=3 gate=PASS exit=0  drops=0.0,0.0,0.0
+[PASS] seed=4 gate=PASS exit=0  drops=0.0,0.0,0.0
+[PASS] seed=5 gate=PASS exit=0  drops=0.0,0.0,0.0
+[PASS] seed=6 gate=PASS exit=0  drops=0.0,0.0,0.0
+[PASS] seed=7 gate=PASS exit=0  drops=0.0,0.0,0.0
+[PASS] seed=8 gate=PASS exit=0  drops=0.0,0.0,0.0
+[PASS] seed=9 gate=PASS exit=0  drops=0.0,0.0,0.0
+[PASS] seed=10 gate=PASS exit=0  drops=0.0,0.0,0.0
+[PASS] seed=11 gate=PASS exit=0  drops=0.0,0.0,0.0
+[PASS] seed=12 gate=PASS exit=0  drops=0.0,0.0,0.0
+
+== 2. 抖动确定性：同 (seed,function,version,sample) 两次逐字节相同 ==
+[PASS] 同 seed 两次 results.jsonl 逐字节相同  sha256=a5942409b99eeada bytes=21961
+[PASS] 换 seed 后输出确实变化  changed_samples=20
+
+== 3. 退化目标矩阵：v2（relevance -0.5、少一个字段）vs v1，12 个 seed ==
+评分 CSV：v2 的 relevance 改为同一样例 v1 分数 - 0.5，两份评分人共改 40 行
+[PASS] seed=1 gate=FAIL exit=1  relevance_drop=0.500 reasons=2
+[PASS] seed=2 gate=FAIL exit=1  relevance_drop=0.500 reasons=2
+[PASS] seed=3 gate=FAIL exit=1  relevance_drop=0.500 reasons=2
+[PASS] seed=4 gate=FAIL exit=1  relevance_drop=0.500 reasons=2
+[PASS] seed=5 gate=FAIL exit=1  relevance_drop=0.500 reasons=2
+[PASS] seed=6 gate=FAIL exit=1  relevance_drop=0.500 reasons=2
+[PASS] seed=7 gate=FAIL exit=1  relevance_drop=0.500 reasons=2
+[PASS] seed=8 gate=FAIL exit=1  relevance_drop=0.500 reasons=2
+[PASS] seed=9 gate=FAIL exit=1  relevance_drop=0.500 reasons=2
+[PASS] seed=10 gate=FAIL exit=1  relevance_drop=0.500 reasons=2
+[PASS] seed=11 gate=FAIL exit=1  relevance_drop=0.500 reasons=2
+[PASS] seed=12 gate=FAIL exit=1  relevance_drop=0.500 reasons=2
+
+== 4. 对抗文本渲染：样例 id / 输出 / 评分人名 ==
+[PASS] report.md / report.html 正常渲染  md=3935B html=10645B
+[PASS] HTML 全文无 <script
+[PASS] Markdown 围栏外无裸 <script  outside_fence=0
+[PASS] Markdown 围栏成对且长度足够
+
+RESULT: PASS seeds=12 same_template_pass=12 degraded_fail=12 identical=1 adversarial_ok=1

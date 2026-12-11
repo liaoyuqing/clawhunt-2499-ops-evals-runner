@@ -1,0 +1,1051 @@
+{
+  "function": "meeting_summary",
+  "dataset_version": "1.0",
+  "dimensions": [
+    "accuracy",
+    "completeness",
+    "actionability"
+  ],
+  "samples": [
+    {
+      "id": "ms-001",
+      "input": {
+        "topic": "双十一活动排期会",
+        "transcript": [
+          "确认 10 月 20 日完成素材定稿",
+          "投放预算按渠道拆分",
+          "客服排班需覆盖大促两天"
+        ],
+        "participants": [
+          "运营",
+          "设计",
+          "供应链"
+        ],
+        "sources": [
+          {
+            "id": "S1",
+            "title": "双十一活动排期会 材料 1",
+            "excerpt": "确认 10 月 20 日完成素材定稿（记录片段 1）"
+          },
+          {
+            "id": "S2",
+            "title": "双十一活动排期会 材料 2",
+            "excerpt": "投放预算按渠道拆分（记录片段 2）"
+          },
+          {
+            "id": "S3",
+            "title": "双十一活动排期会 材料 3",
+            "excerpt": "客服排班需覆盖大促两天（记录片段 3）"
+          }
+        ]
+      },
+      "expected_points": [
+        "纪要覆盖 排期 相关结论",
+        "决议与动作项分开列出",
+        "每条动作项有负责人与截止时间"
+      ],
+      "checks": {
+        "required_keys": [
+          "summary",
+          "decisions",
+          "action_items",
+          "citations"
+        ],
+        "keywords": [
+          "排期",
+          "预算",
+          "素材"
+        ],
+        "forbidden": []
+      }
+    },
+    {
+      "id": "ms-002",
+      "input": {
+        "topic": "双十一预算评审",
+        "transcript": [
+          "总预算不超过 30 万元",
+          "信息流与私域各占一半",
+          "超支需二次审批"
+        ],
+        "participants": [
+          "运营",
+          "设计",
+          "供应链"
+        ],
+        "sources": [
+          {
+            "id": "S1",
+            "title": "双十一预算评审 材料 1",
+            "excerpt": "总预算不超过 30 万元（记录片段 1）"
+          },
+          {
+            "id": "S2",
+            "title": "双十一预算评审 材料 2",
+            "excerpt": "信息流与私域各占一半（记录片段 2）"
+          },
+          {
+            "id": "S3",
+            "title": "双十一预算评审 材料 3",
+            "excerpt": "超支需二次审批（记录片段 3）"
+          }
+        ]
+      },
+      "expected_points": [
+        "纪要覆盖 预算 相关结论",
+        "决议与动作项分开列出",
+        "每条动作项有负责人与截止时间"
+      ],
+      "checks": {
+        "required_keys": [
+          "summary",
+          "decisions",
+          "action_items",
+          "citations"
+        ],
+        "keywords": [
+          "预算",
+          "渠道",
+          "审批"
+        ],
+        "forbidden": []
+      }
+    },
+    {
+      "id": "ms-003",
+      "input": {
+        "topic": "渠道投放复盘",
+        "transcript": [
+          "短视频 ROI 高于预期",
+          "搜索渠道成本偏高",
+          "下月削减搜索预算"
+        ],
+        "participants": [
+          "运营",
+          "设计",
+          "供应链"
+        ],
+        "sources": [
+          {
+            "id": "S1",
+            "title": "渠道投放复盘 材料 1",
+            "excerpt": "短视频 ROI 高于预期（记录片段 1）"
+          },
+          {
+            "id": "S2",
+            "title": "渠道投放复盘 材料 2",
+            "excerpt": "搜索渠道成本偏高（记录片段 2）"
+          },
+          {
+            "id": "S3",
+            "title": "渠道投放复盘 材料 3",
+            "excerpt": "下月削减搜索预算（记录片段 3）"
+          }
+        ]
+      },
+      "expected_points": [
+        "纪要覆盖 ROI 相关结论",
+        "决议与动作项分开列出",
+        "每条动作项有负责人与截止时间"
+      ],
+      "checks": {
+        "required_keys": [
+          "summary",
+          "decisions",
+          "action_items",
+          "citations"
+        ],
+        "keywords": [
+          "ROI",
+          "成本",
+          "复盘"
+        ],
+        "forbidden": []
+      }
+    },
+    {
+      "id": "ms-004",
+      "input": {
+        "topic": "新品上市准备会",
+        "transcript": [
+          "确认首发价格为 129 元",
+          "首批库存 5000 件",
+          "上市首周主推小红书"
+        ],
+        "participants": [
+          "运营",
+          "设计",
+          "供应链"
+        ],
+        "sources": [
+          {
+            "id": "S1",
+            "title": "新品上市准备会 材料 1",
+            "excerpt": "确认首发价格为 129 元（记录片段 1）"
+          },
+          {
+            "id": "S2",
+            "title": "新品上市准备会 材料 2",
+            "excerpt": "首批库存 5000 件（记录片段 2）"
+          },
+          {
+            "id": "S3",
+            "title": "新品上市准备会 材料 3",
+            "excerpt": "上市首周主推小红书（记录片段 3）"
+          }
+        ]
+      },
+      "expected_points": [
+        "纪要覆盖 首发 相关结论",
+        "决议与动作项分开列出",
+        "每条动作项有负责人与截止时间"
+      ],
+      "checks": {
+        "required_keys": [
+          "summary",
+          "decisions",
+          "action_items",
+          "citations"
+        ],
+        "keywords": [
+          "首发",
+          "库存",
+          "主推"
+        ],
+        "forbidden": []
+      }
+    },
+    {
+      "id": "ms-005",
+      "input": {
+        "topic": "会员体系改版",
+        "transcript": [
+          "积分规则改为消费 1 元得 1 分",
+          "等级有效期一年",
+          "老会员积分不清零"
+        ],
+        "participants": [
+          "运营",
+          "设计",
+          "供应链"
+        ],
+        "sources": [
+          {
+            "id": "S1",
+            "title": "会员体系改版 材料 1",
+            "excerpt": "积分规则改为消费 1 元得 1 分（记录片段 1）"
+          },
+          {
+            "id": "S2",
+            "title": "会员体系改版 材料 2",
+            "excerpt": "等级有效期一年（记录片段 2）"
+          },
+          {
+            "id": "S3",
+            "title": "会员体系改版 材料 3",
+            "excerpt": "老会员积分不清零（记录片段 3）"
+          }
+        ]
+      },
+      "expected_points": [
+        "纪要覆盖 积分 相关结论",
+        "决议与动作项分开列出",
+        "每条动作项有负责人与截止时间"
+      ],
+      "checks": {
+        "required_keys": [
+          "summary",
+          "decisions",
+          "action_items",
+          "citations"
+        ],
+        "keywords": [
+          "积分",
+          "等级",
+          "会员"
+        ],
+        "forbidden": []
+      }
+    },
+    {
+      "id": "ms-006",
+      "input": {
+        "topic": "门店改造方案评审",
+        "transcript": [
+          "先改两家旗舰店",
+          "改造周期四周",
+          "预算 60 万元"
+        ],
+        "participants": [
+          "运营",
+          "设计",
+          "供应链"
+        ],
+        "sources": [
+          {
+            "id": "S1",
+            "title": "门店改造方案评审 材料 1",
+            "excerpt": "先改两家旗舰店（记录片段 1）"
+          },
+          {
+            "id": "S2",
+            "title": "门店改造方案评审 材料 2",
+            "excerpt": "改造周期四周（记录片段 2）"
+          },
+          {
+            "id": "S3",
+            "title": "门店改造方案评审 材料 3",
+            "excerpt": "预算 60 万元（记录片段 3）"
+          }
+        ]
+      },
+      "expected_points": [
+        "纪要覆盖 改造 相关结论",
+        "决议与动作项分开列出",
+        "每条动作项有负责人与截止时间"
+      ],
+      "checks": {
+        "required_keys": [
+          "summary",
+          "decisions",
+          "action_items",
+          "citations"
+        ],
+        "keywords": [
+          "改造",
+          "周期",
+          "预算"
+        ],
+        "forbidden": []
+      }
+    },
+    {
+      "id": "ms-007",
+      "input": {
+        "topic": "供应链备货会",
+        "transcript": [
+          "大促备货上浮 30%",
+          "生鲜类按日补货",
+          "滞销品做组合清仓"
+        ],
+        "participants": [
+          "运营",
+          "设计",
+          "供应链"
+        ],
+        "sources": [
+          {
+            "id": "S1",
+            "title": "供应链备货会 材料 1",
+            "excerpt": "大促备货上浮 30%（记录片段 1）"
+          },
+          {
+            "id": "S2",
+            "title": "供应链备货会 材料 2",
+            "excerpt": "生鲜类按日补货（记录片段 2）"
+          },
+          {
+            "id": "S3",
+            "title": "供应链备货会 材料 3",
+            "excerpt": "滞销品做组合清仓（记录片段 3）"
+          }
+        ]
+      },
+      "expected_points": [
+        "纪要覆盖 备货 相关结论",
+        "决议与动作项分开列出",
+        "每条动作项有负责人与截止时间"
+      ],
+      "checks": {
+        "required_keys": [
+          "summary",
+          "decisions",
+          "action_items",
+          "citations"
+        ],
+        "keywords": [
+          "备货",
+          "补货",
+          "清仓"
+        ],
+        "forbidden": []
+      }
+    },
+    {
+      "id": "ms-008",
+      "input": {
+        "topic": "内容季度规划",
+        "transcript": [
+          "Q4 聚焦年货节",
+          "短视频每周三条",
+          "直播每月两场"
+        ],
+        "participants": [
+          "运营",
+          "设计",
+          "供应链"
+        ],
+        "sources": [
+          {
+            "id": "S1",
+            "title": "内容季度规划 材料 1",
+            "excerpt": "Q4 聚焦年货节（记录片段 1）"
+          },
+          {
+            "id": "S2",
+            "title": "内容季度规划 材料 2",
+            "excerpt": "短视频每周三条（记录片段 2）"
+          },
+          {
+            "id": "S3",
+            "title": "内容季度规划 材料 3",
+            "excerpt": "直播每月两场（记录片段 3）"
+          }
+        ]
+      },
+      "expected_points": [
+        "纪要覆盖 年货节 相关结论",
+        "决议与动作项分开列出",
+        "每条动作项有负责人与截止时间"
+      ],
+      "checks": {
+        "required_keys": [
+          "summary",
+          "decisions",
+          "action_items",
+          "citations"
+        ],
+        "keywords": [
+          "年货节",
+          "短视频",
+          "直播"
+        ],
+        "forbidden": []
+      }
+    },
+    {
+      "id": "ms-009",
+      "input": {
+        "topic": "私域月度运营会",
+        "transcript": [
+          "社群新增目标 5000 人",
+          "会员日固定每月 8 号",
+          "企微 SOP 下周更新"
+        ],
+        "participants": [
+          "运营",
+          "设计",
+          "供应链"
+        ],
+        "sources": [
+          {
+            "id": "S1",
+            "title": "私域月度运营会 材料 1",
+            "excerpt": "社群新增目标 5000 人（记录片段 1）"
+          },
+          {
+            "id": "S2",
+            "title": "私域月度运营会 材料 2",
+            "excerpt": "会员日固定每月 8 号（记录片段 2）"
+          },
+          {
+            "id": "S3",
+            "title": "私域月度运营会 材料 3",
+            "excerpt": "企微 SOP 下周更新（记录片段 3）"
+          }
+        ]
+      },
+      "expected_points": [
+        "纪要覆盖 社群 相关结论",
+        "决议与动作项分开列出",
+        "每条动作项有负责人与截止时间"
+      ],
+      "checks": {
+        "required_keys": [
+          "summary",
+          "decisions",
+          "action_items",
+          "citations"
+        ],
+        "keywords": [
+          "社群",
+          "会员日",
+          "SOP"
+        ],
+        "forbidden": []
+      }
+    },
+    {
+      "id": "ms-010",
+      "input": {
+        "topic": "客服体验整改",
+        "transcript": [
+          "响应时长压到 30 秒内",
+          "新增夜间值班",
+          "投诉闭环两天内"
+        ],
+        "participants": [
+          "运营",
+          "设计",
+          "供应链"
+        ],
+        "sources": [
+          {
+            "id": "S1",
+            "title": "客服体验整改 材料 1",
+            "excerpt": "响应时长压到 30 秒内（记录片段 1）"
+          },
+          {
+            "id": "S2",
+            "title": "客服体验整改 材料 2",
+            "excerpt": "新增夜间值班（记录片段 2）"
+          },
+          {
+            "id": "S3",
+            "title": "客服体验整改 材料 3",
+            "excerpt": "投诉闭环两天内（记录片段 3）"
+          }
+        ]
+      },
+      "expected_points": [
+        "纪要覆盖 响应 相关结论",
+        "决议与动作项分开列出",
+        "每条动作项有负责人与截止时间"
+      ],
+      "checks": {
+        "required_keys": [
+          "summary",
+          "decisions",
+          "action_items",
+          "citations"
+        ],
+        "keywords": [
+          "响应",
+          "值班",
+          "闭环"
+        ],
+        "forbidden": []
+      }
+    },
+    {
+      "id": "ms-011",
+      "input": {
+        "topic": "数据看板需求评审",
+        "transcript": [
+          "先做活动转化看板",
+          "指标口径由数据组统一",
+          "两周内出原型"
+        ],
+        "participants": [
+          "运营",
+          "设计",
+          "供应链"
+        ],
+        "sources": [
+          {
+            "id": "S1",
+            "title": "数据看板需求评审 材料 1",
+            "excerpt": "先做活动转化看板（记录片段 1）"
+          },
+          {
+            "id": "S2",
+            "title": "数据看板需求评审 材料 2",
+            "excerpt": "指标口径由数据组统一（记录片段 2）"
+          },
+          {
+            "id": "S3",
+            "title": "数据看板需求评审 材料 3",
+            "excerpt": "两周内出原型（记录片段 3）"
+          }
+        ]
+      },
+      "expected_points": [
+        "纪要覆盖 看板 相关结论",
+        "决议与动作项分开列出",
+        "每条动作项有负责人与截止时间"
+      ],
+      "checks": {
+        "required_keys": [
+          "summary",
+          "decisions",
+          "action_items",
+          "citations"
+        ],
+        "keywords": [
+          "看板",
+          "口径",
+          "原型"
+        ],
+        "forbidden": []
+      }
+    },
+    {
+      "id": "ms-012",
+      "input": {
+        "topic": "联名合作沟通",
+        "transcript": [
+          "联名款限量 3000 件",
+          "双方各承担一半推广费",
+          "发售日暂定下月 15 日"
+        ],
+        "participants": [
+          "运营",
+          "设计",
+          "供应链"
+        ],
+        "sources": [
+          {
+            "id": "S1",
+            "title": "联名合作沟通 材料 1",
+            "excerpt": "联名款限量 3000 件（记录片段 1）"
+          },
+          {
+            "id": "S2",
+            "title": "联名合作沟通 材料 2",
+            "excerpt": "双方各承担一半推广费（记录片段 2）"
+          },
+          {
+            "id": "S3",
+            "title": "联名合作沟通 材料 3",
+            "excerpt": "发售日暂定下月 15 日（记录片段 3）"
+          }
+        ]
+      },
+      "expected_points": [
+        "纪要覆盖 联名 相关结论",
+        "决议与动作项分开列出",
+        "每条动作项有负责人与截止时间"
+      ],
+      "checks": {
+        "required_keys": [
+          "summary",
+          "decisions",
+          "action_items",
+          "citations"
+        ],
+        "keywords": [
+          "联名",
+          "限量",
+          "发售"
+        ],
+        "forbidden": []
+      }
+    },
+    {
+      "id": "ms-013",
+      "input": {
+        "topic": "直播脚本评审",
+        "transcript": [
+          "开场三分钟讲清权益",
+          "中段做抽奖留人",
+          "结尾引导加企微"
+        ],
+        "participants": [
+          "运营",
+          "设计",
+          "供应链"
+        ],
+        "sources": [
+          {
+            "id": "S1",
+            "title": "直播脚本评审 材料 1",
+            "excerpt": "开场三分钟讲清权益（记录片段 1）"
+          },
+          {
+            "id": "S2",
+            "title": "直播脚本评审 材料 2",
+            "excerpt": "中段做抽奖留人（记录片段 2）"
+          },
+          {
+            "id": "S3",
+            "title": "直播脚本评审 材料 3",
+            "excerpt": "结尾引导加企微（记录片段 3）"
+          }
+        ]
+      },
+      "expected_points": [
+        "纪要覆盖 脚本 相关结论",
+        "决议与动作项分开列出",
+        "每条动作项有负责人与截止时间"
+      ],
+      "checks": {
+        "required_keys": [
+          "summary",
+          "decisions",
+          "action_items",
+          "citations"
+        ],
+        "keywords": [
+          "脚本",
+          "抽奖",
+          "企微"
+        ],
+        "forbidden": []
+      }
+    },
+    {
+      "id": "ms-014",
+      "input": {
+        "topic": "会员日复盘",
+        "transcript": [
+          "会员日 GMV 增长 18%",
+          "券核销率偏低",
+          "下期券面额下调"
+        ],
+        "participants": [
+          "运营",
+          "设计",
+          "供应链"
+        ],
+        "sources": [
+          {
+            "id": "S1",
+            "title": "会员日复盘 材料 1",
+            "excerpt": "会员日 GMV 增长 18%（记录片段 1）"
+          },
+          {
+            "id": "S2",
+            "title": "会员日复盘 材料 2",
+            "excerpt": "券核销率偏低（记录片段 2）"
+          },
+          {
+            "id": "S3",
+            "title": "会员日复盘 材料 3",
+            "excerpt": "下期券面额下调（记录片段 3）"
+          }
+        ]
+      },
+      "expected_points": [
+        "纪要覆盖 GMV 相关结论",
+        "决议与动作项分开列出",
+        "每条动作项有负责人与截止时间"
+      ],
+      "checks": {
+        "required_keys": [
+          "summary",
+          "decisions",
+          "action_items",
+          "citations"
+        ],
+        "keywords": [
+          "GMV",
+          "核销",
+          "券"
+        ],
+        "forbidden": []
+      }
+    },
+    {
+      "id": "ms-015",
+      "input": {
+        "topic": "区域招商会准备",
+        "transcript": [
+          "首批开放 20 个城市",
+          "加盟政策下周定稿",
+          "样板店数据要补全"
+        ],
+        "participants": [
+          "运营",
+          "设计",
+          "供应链"
+        ],
+        "sources": [
+          {
+            "id": "S1",
+            "title": "区域招商会准备 材料 1",
+            "excerpt": "首批开放 20 个城市（记录片段 1）"
+          },
+          {
+            "id": "S2",
+            "title": "区域招商会准备 材料 2",
+            "excerpt": "加盟政策下周定稿（记录片段 2）"
+          },
+          {
+            "id": "S3",
+            "title": "区域招商会准备 材料 3",
+            "excerpt": "样板店数据要补全（记录片段 3）"
+          }
+        ]
+      },
+      "expected_points": [
+        "纪要覆盖 招商 相关结论",
+        "决议与动作项分开列出",
+        "每条动作项有负责人与截止时间"
+      ],
+      "checks": {
+        "required_keys": [
+          "summary",
+          "decisions",
+          "action_items",
+          "citations"
+        ],
+        "keywords": [
+          "招商",
+          "城市",
+          "政策"
+        ],
+        "forbidden": []
+      }
+    },
+    {
+      "id": "ms-016",
+      "input": {
+        "topic": "双十二选品会",
+        "transcript": [
+          "主推保暖与小家电",
+          "库存深度不足的品先排除",
+          "组合套装优先"
+        ],
+        "participants": [
+          "运营",
+          "设计",
+          "供应链"
+        ],
+        "sources": [
+          {
+            "id": "S1",
+            "title": "双十二选品会 材料 1",
+            "excerpt": "主推保暖与小家电（记录片段 1）"
+          },
+          {
+            "id": "S2",
+            "title": "双十二选品会 材料 2",
+            "excerpt": "库存深度不足的品先排除（记录片段 2）"
+          },
+          {
+            "id": "S3",
+            "title": "双十二选品会 材料 3",
+            "excerpt": "组合套装优先（记录片段 3）"
+          }
+        ]
+      },
+      "expected_points": [
+        "纪要覆盖 选品 相关结论",
+        "决议与动作项分开列出",
+        "每条动作项有负责人与截止时间"
+      ],
+      "checks": {
+        "required_keys": [
+          "summary",
+          "decisions",
+          "action_items",
+          "citations"
+        ],
+        "keywords": [
+          "选品",
+          "库存",
+          "套装"
+        ],
+        "forbidden": []
+      }
+    },
+    {
+      "id": "ms-017",
+      "input": {
+        "topic": "客服话术评审",
+        "transcript": [
+          "退换货话术统一版本",
+          "禁用绝对化用语",
+          "周五完成培训"
+        ],
+        "participants": [
+          "运营",
+          "设计",
+          "供应链"
+        ],
+        "sources": [
+          {
+            "id": "S1",
+            "title": "客服话术评审 材料 1",
+            "excerpt": "退换货话术统一版本（记录片段 1）"
+          },
+          {
+            "id": "S2",
+            "title": "客服话术评审 材料 2",
+            "excerpt": "禁用绝对化用语（记录片段 2）"
+          },
+          {
+            "id": "S3",
+            "title": "客服话术评审 材料 3",
+            "excerpt": "周五完成培训（记录片段 3）"
+          }
+        ]
+      },
+      "expected_points": [
+        "纪要覆盖 话术 相关结论",
+        "决议与动作项分开列出",
+        "每条动作项有负责人与截止时间"
+      ],
+      "checks": {
+        "required_keys": [
+          "summary",
+          "decisions",
+          "action_items",
+          "citations"
+        ],
+        "keywords": [
+          "话术",
+          "退换",
+          "培训"
+        ],
+        "forbidden": []
+      }
+    },
+    {
+      "id": "ms-018",
+      "input": {
+        "topic": "仓储扩容讨论",
+        "transcript": [
+          "华东仓扩容 2000 平",
+          "旺季前完成搬迁",
+          "预算走年度资本开支"
+        ],
+        "participants": [
+          "运营",
+          "设计",
+          "供应链"
+        ],
+        "sources": [
+          {
+            "id": "S1",
+            "title": "仓储扩容讨论 材料 1",
+            "excerpt": "华东仓扩容 2000 平（记录片段 1）"
+          },
+          {
+            "id": "S2",
+            "title": "仓储扩容讨论 材料 2",
+            "excerpt": "旺季前完成搬迁（记录片段 2）"
+          },
+          {
+            "id": "S3",
+            "title": "仓储扩容讨论 材料 3",
+            "excerpt": "预算走年度资本开支（记录片段 3）"
+          }
+        ]
+      },
+      "expected_points": [
+        "纪要覆盖 扩容 相关结论",
+        "决议与动作项分开列出",
+        "每条动作项有负责人与截止时间"
+      ],
+      "checks": {
+        "required_keys": [
+          "summary",
+          "decisions",
+          "action_items",
+          "citations"
+        ],
+        "keywords": [
+          "扩容",
+          "搬迁",
+          "预算"
+        ],
+        "forbidden": []
+      }
+    },
+    {
+      "id": "ms-019",
+      "input": {
+        "topic": "品牌视觉升级",
+        "transcript": [
+          "主色沿用品牌蓝",
+          "包装十月换新",
+          "旧物料消耗完再切换"
+        ],
+        "participants": [
+          "运营",
+          "设计",
+          "供应链"
+        ],
+        "sources": [
+          {
+            "id": "S1",
+            "title": "品牌视觉升级 材料 1",
+            "excerpt": "主色沿用品牌蓝（记录片段 1）"
+          },
+          {
+            "id": "S2",
+            "title": "品牌视觉升级 材料 2",
+            "excerpt": "包装十月换新（记录片段 2）"
+          },
+          {
+            "id": "S3",
+            "title": "品牌视觉升级 材料 3",
+            "excerpt": "旧物料消耗完再切换（记录片段 3）"
+          }
+        ]
+      },
+      "expected_points": [
+        "纪要覆盖 视觉 相关结论",
+        "决议与动作项分开列出",
+        "每条动作项有负责人与截止时间"
+      ],
+      "checks": {
+        "required_keys": [
+          "summary",
+          "decisions",
+          "action_items",
+          "citations"
+        ],
+        "keywords": [
+          "视觉",
+          "包装",
+          "物料"
+        ],
+        "forbidden": []
+      }
+    },
+    {
+      "id": "ms-020",
+      "input": {
+        "topic": "年度预算沟通",
+        "transcript": [
+          "明年市场费用与今年持平",
+          "新增内容团队编制",
+          "一季度先做小步测试"
+        ],
+        "participants": [
+          "运营",
+          "设计",
+          "供应链"
+        ],
+        "sources": [
+          {
+            "id": "S1",
+            "title": "年度预算沟通 材料 1",
+            "excerpt": "明年市场费用与今年持平（记录片段 1）"
+          },
+          {
+            "id": "S2",
+            "title": "年度预算沟通 材料 2",
+            "excerpt": "新增内容团队编制（记录片段 2）"
+          },
+          {
+            "id": "S3",
+            "title": "年度预算沟通 材料 3",
+            "excerpt": "一季度先做小步测试（记录片段 3）"
+          }
+        ]
+      },
+      "expected_points": [
+        "纪要覆盖 预算 相关结论",
+        "决议与动作项分开列出",
+        "每条动作项有负责人与截止时间"
+      ],
+      "checks": {
+        "required_keys": [
+          "summary",
+          "decisions",
+          "action_items",
+          "citations"
+        ],
+        "keywords": [
+          "预算",
+          "编制",
+          "测试"
+        ],
+        "forbidden": []
+      }
+    }
+  ]
+}

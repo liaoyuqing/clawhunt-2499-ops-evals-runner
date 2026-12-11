@@ -1,0 +1,15 @@
+﻿anonymous codeload pull (no credentials)
+repo=https://github.com/liaoyuqing/clawhunt-2499-ops-evals-runner
+commit=c76a8c954fc15dc296478ac7c6d839db8d6a170a
+remote_files=
+182
+remote_bytes=3345057
+local_tracked=
+143
+only_local=0
+only_remote=39
+changed=0
+compare=per-file sha256
+RESULT: PASS only_local=0 only_remote=39 changed=0 files=
+182
+ bytes=3345057
